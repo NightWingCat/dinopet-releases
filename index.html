@@ -150,18 +150,22 @@
   fetch('updates.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
     .then(function (j) { data = Array.isArray(j) ? j : []; render(); })
     .catch(function () { list.innerHTML = '<p class="hint">업데이트 내역을 불러오지 못했어요.</p>'; });
-  // giscus loads only when its section is opened
-  document.querySelectorAll('details[data-giscus]').forEach(function (sec) {
+  // giscus shows one board at a time: opening one board closes the other and loads a fresh widget there
+  var boards = document.querySelectorAll('details[data-giscus]');
+  boards.forEach(function (sec) {
     sec.addEventListener('toggle', function () {
-      if (!sec.open || sec.dataset.loaded) return;
-      sec.dataset.loaded = '1';
+      if (!sec.open) return;
+      boards.forEach(function (o) { if (o !== sec) { o.open = false; o.querySelector('.giscus-box').textContent = ''; } });
+      var box = sec.querySelector('.giscus-box');
+      if (box.querySelector('iframe, script')) return;
+      box.textContent = '';
       var s = document.createElement('script');
       s.src = 'https://giscus.app/client.js'; s.async = true; s.crossOrigin = 'anonymous';
       var a = { repo: 'NightWingCat/dinopet-releases', 'repo-id': 'R_kgDOWImTVA', category: 'Announcements', 'category-id': 'DIC_kwDOWImTVM4DMyM3',
                 mapping: 'number', term: sec.dataset.giscus, 'reactions-enabled': '1', 'emit-metadata': '0', 'input-position': 'top',
                 theme: 'dark_dimmed', lang: 'ko', loading: 'lazy' };
       Object.keys(a).forEach(function (k) { s.setAttribute('data-' + k, a[k]); });
-      sec.querySelector('.giscus-box').appendChild(s);
+      box.appendChild(s);
     });
   });
 })();
