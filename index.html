@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1E2A4A">
 <title>DinoPet 다운로드</title>
 <meta name="description" content="바탕화면에서 함께 지내는 공룡 친구 DinoPet — Mac / Windows 다운로드">
 <meta property="og:type" content="website">
@@ -16,39 +18,153 @@
 <meta name="twitter:image" content="https://nightwingcat.github.io/dinopet-releases/og.png">
 <link rel="icon" type="image/png" href="dino.png">
 <style>
-  :root { color-scheme: dark; }
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-    background:linear-gradient(135deg,#1E2A4A,#3B2A5C); color:#fff; }
-  main { text-align:center; padding:32px 20px; max-width:560px; }
-  img.dino { width:144px; height:144px; image-rendering:pixelated; }
-  h1 { font-size:44px; margin:8px 0 4px; }
-  p.sub { color:#D7F0A0; margin:0 0 28px; font-size:17px; }
-  .btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-  a.btn { display:block; min-width:200px; padding:16px 22px; border-radius:14px; text-decoration:none;
-    font-weight:700; font-size:18px; color:#1B3A1F; background:#6CC24A; }
+  :root { color-scheme: dark; --bg1:#1E2A4A; --bg2:#3B2A5C; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.12);
+          --text:#ffffff; --sub:#c9cce0; --dim:#9aa0c0; --green:#6CC24A; --leaf:#D7F0A0; --ink:#1B3A1F; }
+  * { box-sizing:border-box; }
+  html { background:var(--bg1); }
+  body { margin:0; min-height:100vh; color:var(--text); background:linear-gradient(135deg,var(--bg1),var(--bg2)) fixed;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-text-size-adjust:100%; word-break:keep-all; overflow-wrap:anywhere; }
+  main { max-width:680px; margin:0 auto; padding:28px 16px 40px; }
+  header { text-align:center; margin-bottom:18px; }
+  img.dino { width:112px; height:112px; image-rendering:pixelated; }
+  h1 { font-size:38px; margin:4px 0 2px; }
+  p.sub { color:var(--leaf); margin:0; font-size:16px; }
+  details.sec { background:var(--card); border:1px solid var(--line); border-radius:14px; margin:12px 0; }
+  details.sec > summary { cursor:pointer; padding:14px 16px; font-weight:700; font-size:17px; list-style:none; display:flex; align-items:center; gap:8px; }
+  details.sec > summary::-webkit-details-marker { display:none; }
+  details > summary::after { content:"▾"; margin-left:auto; color:var(--dim); transition:transform .15s; }
+  details:not([open]) > summary::after { transform:rotate(-90deg); }
+  .body { padding:0 16px 16px; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; }
+  a.btn { flex:1 1 200px; display:block; text-align:center; padding:15px 18px; border-radius:12px; text-decoration:none;
+    font-weight:700; font-size:17px; color:var(--ink); background:var(--green); }
   a.btn:hover { background:#7fd65c; }
-  a.btn small { display:block; font-weight:500; font-size:13px; margin-top:4px; color:#1B3A1F; opacity:.8; }
-  .notes { margin-top:28px; font-size:14px; color:#c9cce0; line-height:1.6; text-align:left; }
-  footer { margin-top:28px; font-size:12px; color:#9aa0c0; }
-  footer a { color:#9aa0c0; }
+  a.btn small { display:block; font-weight:500; font-size:13px; margin-top:3px; opacity:.8; }
+  .notes { margin-top:14px; font-size:14px; color:var(--sub); line-height:1.65; }
+  .notes a, .body a { color:var(--leaf); }
+  details.ver { border-top:1px solid var(--line); }
+  details.ver > summary { cursor:pointer; padding:11px 2px; list-style:none; display:flex; gap:10px; align-items:baseline; }
+  details.ver > summary::-webkit-details-marker { display:none; }
+  .v { font-weight:700; } .d { color:var(--dim); font-size:13px; }
+  .badge { font-size:12px; color:var(--ink); background:var(--leaf); border-radius:999px; padding:1px 8px; }
+  ul.items { margin:0 0 12px; padding-left:20px; color:var(--sub); font-size:14px; line-height:1.6; }
+  ul.items b { color:var(--text); font-weight:600; }
+  .fixes { font-size:13px; color:var(--dim); margin:0 0 12px; }
+  .pager { display:flex; justify-content:center; align-items:center; gap:10px; margin-top:12px; }
+  .pager button { background:transparent; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:14px; cursor:pointer; }
+  .pager button:disabled { opacity:.35; cursor:default; }
+  .pager span { color:var(--dim); font-size:13px; }
+  .hint { color:var(--sub); font-size:14px; line-height:1.6; margin:0 0 10px; }
+  .giscus-box { min-height:40px; }
+  footer { margin-top:22px; text-align:center; font-size:12px; color:var(--dim); }
+  footer a { color:var(--dim); }
+  @media (max-width:420px) { h1 { font-size:32px; } details.sec > summary { font-size:16px; } }
 </style>
 </head>
 <body>
 <main>
-  <img class="dino" src="dino.png" alt="DinoPet 공룡">
-  <h1>DinoPet</h1>
-  <p class="sub">바탕화면에서 함께 지내는 공룡 친구</p>
-  <div class="btns">
-    <a class="btn" href="https://github.com/NightWingCat/dinopet-releases/releases/latest/download/DinoPet-mac.zip">Mac 다운로드<small>macOS · .zip</small></a>
-    <a class="btn" href="https://github.com/NightWingCat/dinopet-releases/releases/latest/download/DinoPet-win-x64.exe">Windows 다운로드<small>Windows 10/11 · .exe</small></a>
-  </div>
-  <div class="notes">
-    • Mac: 압축을 풀고 DinoPet.app을 <b>우클릭 → 열기</b>로 처음 실행해 주세요.<br>
-    • Windows: <a style="color:#D7F0A0" href="https://dotnet.microsoft.com/download/dotnet/8.0">.NET 8 데스크톱 런타임</a>이 필요해요. "PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>을 눌러 주세요.<br>
-    • 설치한 뒤에는 디노 우클릭 → <b>업데이트 확인</b>으로 새 버전을 받을 수 있어요.
-  </div>
+  <header>
+    <img class="dino" src="dino.png" alt="DinoPet 공룡">
+    <h1>DinoPet</h1>
+    <p class="sub">바탕화면에서 함께 지내는 공룡 친구</p>
+  </header>
+
+  <details class="sec" open>
+    <summary>⬇️ 다운로드</summary>
+    <div class="body">
+      <div class="btns">
+        <a class="btn" href="https://github.com/NightWingCat/dinopet-releases/releases/latest/download/DinoPet-mac.zip">Mac 다운로드<small>macOS · .zip</small></a>
+        <a class="btn" href="https://github.com/NightWingCat/dinopet-releases/releases/latest/download/DinoPet-win-x64.exe">Windows 다운로드<small>Windows 10/11 · .exe</small></a>
+      </div>
+      <div class="notes">
+        • Mac: 압축을 풀고 DinoPet.app을 <b>우클릭 → 열기</b>로 처음 실행해 주세요.<br>
+        • Windows: "PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>을 눌러 주세요.<br>
+        • 설치한 뒤에는 디노 우클릭 → <b>업데이트 확인</b>으로 새 버전을 받을 수 있어요.
+      </div>
+    </div>
+  </details>
+
+  <details class="sec" id="updates">
+    <summary>📝 업데이트 내역</summary>
+    <div class="body"><div id="ulist"><p class="hint">불러오는 중…</p></div>
+      <div class="pager" id="pager" hidden><button id="prev">← 최근</button><span id="pinfo"></span><button id="next">이전 →</button></div>
+    </div>
+  </details>
+
+  <details class="sec" data-giscus="1">
+    <summary>🐞 불편·장애 접수</summary>
+    <div class="body">
+      <p class="hint">GitHub 로그인 후 댓글로 남겨 주세요: 기기(Mac/Windows)·버전, 무엇을 했을 때 어떻게 됐는지. 3시간마다 확인하고, 고친 버전이 나오면 답글로 알려 드려요. 비밀번호·개인정보는 적지 마세요.</p>
+      <div class="giscus-box"></div>
+    </div>
+  </details>
+
+  <details class="sec" data-giscus="2">
+    <summary>💡 기능 제안</summary>
+    <div class="body">
+      <p class="hint">있었으면 하는 기능을 남겨 주세요. 검토 후 채택·보류·거절을 답글로 알려 드려요.</p>
+      <div class="giscus-box"></div>
+    </div>
+  </details>
+
   <footer>© 2026 NightWingCat. All rights reserved. · <a href="https://github.com/NightWingCat/dinopet-releases/blob/main/LICENSE">License</a></footer>
 </main>
+<script>
+(function () {
+  var PER = 5, page = 0, data = [];
+  var list = document.getElementById('ulist'), pager = document.getElementById('pager');
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function render() {
+    list.textContent = '';
+    data.slice(page * PER, page * PER + PER).forEach(function (u, i) {
+      var d = el('details', 'ver'); if (page === 0 && i === 0) d.open = true;
+      var s = el('summary'); s.appendChild(el('span', 'v', 'v' + u.version)); s.appendChild(el('span', 'd', u.date || ''));
+      if (page === 0 && i === 0) s.appendChild(el('span', 'badge', '최신'));
+      d.appendChild(s);
+      var ul = el('ul', 'items');
+      (u.items || []).forEach(function (t) {
+        var li = el('li'), m = /^\[([^\]]+)\]\s*(.*)$/.exec(t);
+        if (m) { li.appendChild(el('b', null, m[1] + ' · ')); li.appendChild(document.createTextNode(m[2])); } else li.textContent = t;
+        ul.appendChild(li);
+      });
+      d.appendChild(ul);
+      if (u.fixes && u.fixes.length) {
+        var f = el('p', 'fixes', '고친 접수: ');
+        u.fixes.forEach(function (url, k) {
+          if (!/^https:\/\/github\.com\/NightWingCat\/dinopet-releases\/discussions\/\d+(#[\w-]+)?$/.test(url)) return;
+          var a = el('a', null, '#' + (k + 1)); a.href = url; a.target = '_blank'; a.rel = 'noopener'; f.appendChild(a); f.appendChild(document.createTextNode(' '));
+        });
+        d.appendChild(f);
+      }
+      list.appendChild(d);
+    });
+    var pages = Math.ceil(data.length / PER);
+    pager.hidden = pages <= 1;
+    document.getElementById('prev').disabled = page === 0;
+    document.getElementById('next').disabled = page >= pages - 1;
+    document.getElementById('pinfo').textContent = (page + 1) + ' / ' + pages;
+  }
+  document.getElementById('prev').onclick = function () { if (page > 0) { page--; render(); } };
+  document.getElementById('next').onclick = function () { page++; render(); };
+  fetch('updates.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
+    .then(function (j) { data = Array.isArray(j) ? j : []; render(); })
+    .catch(function () { list.innerHTML = '<p class="hint">업데이트 내역을 불러오지 못했어요.</p>'; });
+  // giscus loads only when its section is opened
+  document.querySelectorAll('details[data-giscus]').forEach(function (sec) {
+    sec.addEventListener('toggle', function () {
+      if (!sec.open || sec.dataset.loaded) return;
+      sec.dataset.loaded = '1';
+      var s = document.createElement('script');
+      s.src = 'https://giscus.app/client.js'; s.async = true; s.crossOrigin = 'anonymous';
+      var a = { repo: 'NightWingCat/dinopet-releases', 'repo-id': 'R_kgDOWImTVA', category: 'Announcements', 'category-id': 'DIC_kwDOWImTVM4DMyM3',
+                mapping: 'number', term: sec.dataset.giscus, 'reactions-enabled': '1', 'emit-metadata': '0', 'input-position': 'top',
+                theme: 'dark_dimmed', lang: 'ko', loading: 'lazy' };
+      Object.keys(a).forEach(function (k) { s.setAttribute('data-' + k, a[k]); });
+      sec.querySelector('.giscus-box').appendChild(s);
+    });
+  });
+})();
+</script>
 </body>
 </html>
