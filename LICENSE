@@ -1,0 +1,45 @@
+DinoPet — Proprietary License (독점 라이선스)
+Copyright (c) 2026 NightWingCat. All rights reserved.
+
+This software is proprietary. Reverse engineering, decompiling, disassembling or
+modifying it is prohibited without the copyright holder's written permission.
+
+[English]
+1. Ownership. DinoPet (the macOS app, the Windows app, their source code, images and
+   texts) is owned by NightWingCat (the "Copyright Holder"). No rights are granted
+   except those written below.
+2. Who may use it. Only the Copyright Holder and people the Copyright Holder has
+   permitted in writing may install and run DinoPet.
+3. Prohibited, to the maximum extent permitted by applicable law, unless the
+   Copyright Holder has given written permission:
+   (a) reverse engineering, decompiling or disassembling the app or any part of it;
+   (b) modifying, translating or creating derivative works;
+   (c) copying, redistributing, selling, renting, publishing or sharing the app or its
+       source code;
+   (d) removing or changing this license or any copyright notice;
+   (e) using the source code, images or texts to train or build other software or
+       AI models.
+4. Where a law (for example the Korean Copyright Act's exceptions for program
+   interoperability) allows something this license prohibits, only that legal minimum
+   is allowed, and only for the purpose the law states.
+5. No warranty. DinoPet is provided "as is", without warranty of any kind. The
+   Copyright Holder is not liable for any damage arising from its use.
+6. Ending. Any breach ends the permission to use DinoPet; the app and copies must then
+   be deleted.
+
+[한국어]
+1. 권리. DinoPet(맥 앱, Windows 앱, 소스 코드, 그림, 문구)의 저작권은 NightWingCat(이하
+   "저작권자")에게 있어요. 아래에 적은 것 말고는 어떤 권리도 주지 않아요.
+2. 사용할 수 있는 사람. 저작권자 본인과, 저작권자가 서면으로 허락한 사람만 DinoPet을
+   설치하고 실행할 수 있어요.
+3. 금지(법이 허용하는 최대 범위에서, 저작권자의 서면 허락이 없는 경우):
+   (가) 리버스 엔지니어링, 디컴파일, 디스어셈블
+   (나) 수정, 번역, 2차 저작물 만들기
+   (다) 복제, 재배포, 판매, 대여, 공개, 공유
+   (라) 이 라이선스나 저작권 표시를 지우거나 바꾸기
+   (마) 소스 코드·그림·문구를 다른 소프트웨어나 AI 모델을 만들거나 학습시키는 데 쓰기
+4. 법(예: 저작권법의 프로그램 호환을 위한 역분석 예외)이 허용하는 경우에는, 법이 정한
+   목적과 최소 범위에서만 허용돼요.
+5. 보증 없음. DinoPet은 "있는 그대로" 제공되며, 사용으로 생긴 손해에 저작권자는 책임지지
+   않아요.
+6. 종료. 위반하면 사용 허락은 끝나고, 앱과 복사본을 지워야 해요.
