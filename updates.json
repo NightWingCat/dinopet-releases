@@ -1,5 +1,15 @@
 [
  {
+  "version": "1.25.2",
+  "date": "2026-12-08",
+  "items": [
+   "[🐞 접수된 문제 수정] 대화 창 탭 줄이 넘치면 탭을 고르게 줄이고, 그래도 넘치면 현재 탭과 🔴 탭을 남긴 뒤 숨은 탭 수를 \"+N\"(툴팁에 이름)으로 보여 주게 함 (맥·Windows, 셀프테스트 추가)"
+  ],
+  "fixes": [
+   "https://github.com/NightWingCat/dinopet-releases/discussions/1#discussioncomment-20224958"
+  ]
+ },
+ {
   "version": "1.25.1",
   "date": "2026-12-08",
   "items": [
