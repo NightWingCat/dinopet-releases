@@ -1,5 +1,15 @@
 [
  {
+  "version": "1.25.1",
+  "date": "2026-12-08",
+  "items": [
+   "[🐞 접수된 문제 수정] 이미 선택된 탭을 다시 눌러도 대화 바 탭 줄이 다시 그려지도록 같은 탭 선택 분기에서 onTabsChange를 호출하게 함 (맥·Windows, 셀프테스트 추가)"
+  ],
+  "fixes": [
+   "https://github.com/NightWingCat/dinopet-releases/discussions/1#discussioncomment-20224957"
+  ]
+ },
+ {
   "version": "1.25.0",
   "date": "2026-12-08",
   "items": [
