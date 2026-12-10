@@ -162,7 +162,13 @@
   document.getElementById('prev').onclick = function () { if (page > 0) { page--; render(); } };
   document.getElementById('next').onclick = function () { page++; render(); };
   fetch('updates.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
-    .then(function (j) { data = Array.isArray(j) ? j : []; render(); })
+    .then(function (j) {
+      data = Array.isArray(j) ? j : []; render();
+      // 📱 the Android button gives DinoPet_<version>.apk (앱이름_버전) from 1.42.1 on; older releases only have the plain name
+      var v = data[0] && data[0].version, a = document.querySelector('a[href$="DinoPet-android.apk"]');
+      function num(s) { var p = String(s).split('.'); return (+p[0] || 0) * 10000 + (+p[1] || 0) * 100 + (+p[2] || 0); }
+      if (a && v && /^\d+(\.\d+){2}$/.test(v) && num(v) >= 14201) a.href = 'https://github.com/NightWingCat/dinopet-releases/releases/download/v' + v + '/DinoPet_' + v + '.apk';
+    })
     .catch(function () { list.innerHTML = '<p class="hint">업데이트 내역을 불러오지 못했어요.</p>'; });
   // giscus shows one board at a time: opening one board closes the other and loads a fresh widget there
   var boards = document.querySelectorAll('details[data-giscus]');
