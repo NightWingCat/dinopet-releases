@@ -65,7 +65,6 @@
   .pager button:disabled { opacity:.35; cursor:default; }
   .pager span { color:var(--dim); font-size:13px; }
   .hint { color:var(--sub); font-size:14px; line-height:1.65; margin:0 0 10px; }
-  .giscus-box { min-height:40px; }
   a.admin { position:absolute; top:12px; right:14px; font-size:12px; color:var(--dim); text-decoration:none; background:var(--panel); border:1px solid var(--line); border-radius:9999px; padding:4px 10px; }
   a.admin:hover { color:var(--text); background:var(--raised); }
   footer { margin-top:22px; text-align:center; font-size:12px; color:var(--dim); }
@@ -106,19 +105,11 @@
     </div>
   </details>
 
-  <details class="sec" data-giscus="1">
-    <summary>🐞 불편·장애 접수</summary>
+  <details class="sec" id="report">
+    <summary>🐞 불편 접수 · 💡 기능 제안</summary>
     <div class="body">
-      <p class="hint">GitHub 로그인 후 댓글로 남겨 주세요: 기기(Mac/Windows)·버전, 무엇을 했을 때 어떻게 됐는지. 3시간마다 확인하고, 고친 버전이 나오면 답글로 알려 드려요. 비밀번호·개인정보는 적지 마세요.</p>
-      <div class="giscus-box"></div>
-    </div>
-  </details>
-
-  <details class="sec" data-giscus="2">
-    <summary>💡 기능 제안</summary>
-    <div class="body">
-      <p class="hint">있었으면 하는 기능을 남겨 주세요. 검토 후 채택·보류·거절을 답글로 알려 드려요.</p>
-      <div class="giscus-box"></div>
+      <p class="hint">기기(Mac/Windows/폰)·버전, 무엇을 했을 때 어떻게 됐는지 적어 주세요. 다른 사람의 글은 여기에 보이지 않아요. 비밀번호·개인정보는 적지 마세요.</p>
+      <p><a class="btn" href="https://github.com/NightWingCat/dinopet-releases/discussions/new?category=general" target="_blank" rel="noopener">✍️ 제보하기 (GitHub 로그인)</a></p>
     </div>
   </details>
 
@@ -170,24 +161,6 @@
       if (a && v && /^\d+(\.\d+){2}$/.test(v) && num(v) >= 14201) a.href = 'https://github.com/NightWingCat/dinopet-releases/releases/download/v' + v + '/DinoPet_' + v + '.apk';
     })
     .catch(function () { list.innerHTML = '<p class="hint">업데이트 내역을 불러오지 못했어요.</p>'; });
-  // giscus shows one board at a time: opening one board closes the other and loads a fresh widget there
-  var boards = document.querySelectorAll('details[data-giscus]');
-  boards.forEach(function (sec) {
-    sec.addEventListener('toggle', function () {
-      if (!sec.open) return;
-      boards.forEach(function (o) { if (o !== sec) { o.open = false; o.querySelector('.giscus-box').textContent = ''; } });
-      var box = sec.querySelector('.giscus-box');
-      if (box.querySelector('iframe, script')) return;
-      box.textContent = '';
-      var s = document.createElement('script');
-      s.src = 'https://giscus.app/client.js'; s.async = true; s.crossOrigin = 'anonymous';
-      var a = { repo: 'NightWingCat/dinopet-releases', 'repo-id': 'R_kgDOWImTVA', category: 'Announcements', 'category-id': 'DIC_kwDOWImTVM4DMyM3',
-                mapping: 'number', term: sec.dataset.giscus, 'reactions-enabled': '1', 'emit-metadata': '0', 'input-position': 'top',
-                theme: 'dark', lang: 'ko', loading: 'lazy' };
-      Object.keys(a).forEach(function (k) { s.setAttribute('data-' + k, a[k]); });
-      box.appendChild(s);
-    });
-  });
 })();
 </script>
 </body>
