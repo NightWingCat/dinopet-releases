@@ -108,7 +108,7 @@
   <details class="sec" id="report">
     <summary>🐞 불편 접수 · 💡 기능 제안</summary>
     <div class="body">
-      <p class="hint">기기(Mac/Windows/폰)·버전, 무엇을 했을 때 어떻게 됐는지 적어 주세요. 다른 사람의 글은 여기에 보이지 않아요. 비밀번호·개인정보는 적지 마세요.</p>
+      <p class="hint">기기(Mac/Windows/폰)·버전, 무엇을 했을 때 어떻게 됐는지 적어 주세요. 글은 GitHub 공개 게시판에 올라가서 누구나 볼 수 있어요. 비밀번호·이메일 같은 개인정보는 적지 마세요. 지우고 싶으면 직접 지우거나 같은 글에 요청해 주세요.</p>
       <p><a class="btn" href="https://github.com/NightWingCat/dinopet-releases/discussions/new?category=general" target="_blank" rel="noopener">✍️ 제보하기 (GitHub 로그인)</a></p>
     </div>
   </details>
@@ -136,10 +136,8 @@
       d.appendChild(ul);
       if (u.fixes && u.fixes.length) {
         var f = el('p', 'fixes', '고친 접수: ');
-        u.fixes.forEach(function (url, k) {
-          if (!/^https:\/\/github\.com\/NightWingCat\/dinopet-releases\/discussions\/\d+(#[\w-]+)?$/.test(url)) return;
-          var a = el('a', null, '#' + (k + 1)); a.href = url; a.target = '_blank'; a.rel = 'noopener'; f.appendChild(a); f.appendChild(document.createTextNode(' '));
-        });
+        // plain text only: no links to the public board (others' reports are not shown from the site)
+        f.appendChild(document.createTextNode(u.fixes.map(function (_, k) { return '#' + (k + 1); }).join(' ')));
         d.appendChild(f);
       }
       list.appendChild(d);
