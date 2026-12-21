@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#313338">
 <title>DinoPet 다운로드</title>
-<meta name="description" content="바탕화면에서 함께 지내는 공룡 친구 DinoPet — Mac / Windows / Android 다운로드">
+<meta name="description" content="바탕화면에서 함께 지내는 공룡 친구 DinoPet — Mac / Windows / Android / Wear OS 다운로드">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nightwingcat.github.io/dinopet-releases/">
 <meta property="og:title" content="DinoPet 다운로드">
-<meta property="og:description" content="바탕화면에서 함께 지내는 공룡 친구 — Mac / Windows / Android">
+<meta property="og:description" content="바탕화면에서 함께 지내는 공룡 친구 — Mac / Windows / Android / Wear OS">
 <meta property="og:image" content="https://nightwingcat.github.io/dinopet-releases/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -70,6 +70,28 @@
   footer { margin-top:22px; text-align:center; font-size:12px; color:var(--dim); }
   footer a { color:var(--dim); }
   @media (max-width:420px) { h1 { font-size:32px; } details.sec > summary { font-size:16px; } }
+  .plat { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .pb { position:relative; background:var(--raised); color:var(--text); border:2px solid var(--line); border-radius:10px; padding:12px 8px; text-align:center; cursor:pointer; font:inherit; font-weight:700; font-size:15px; }
+  .pb svg.os { display:block; width:24px; height:24px; margin:0 auto 6px; }
+  .pb small { display:block; font-weight:400; font-size:12px; color:var(--sub); margin-top:2px; }
+  .pb.on { border-color:#fff; background:var(--accent); }
+  .pb.on small { color:#fff; }
+  .pb.on::after { content:"✓"; position:absolute; top:6px; right:8px; width:20px; height:20px; border-radius:50%; background:#fff; color:#000; font-size:13px; line-height:20px; }
+  .panel { display:none; margin-top:12px; background:var(--raised); border:2px solid #fff; border-radius:10px; padding:16px; }
+  .panel.on { display:block; }
+  .panel h3 { margin:0 0 10px; font-size:16px; }
+  .panel a.btn { display:block; margin:0 0 12px; }
+  .req { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  .req span { font-size:13px; color:var(--sub); background:var(--panel); border:1px solid var(--line); border-radius:9999px; padding:4px 10px; }
+  .row2 { display:grid; grid-template-columns:2fr 1fr; gap:10px; margin-bottom:12px; } .row2 a.btn{margin:0}
+  a.btn.ghost { background:transparent; border:1px solid var(--line); }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:4px 0 10px; }
+  .step { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px; text-align:center; font-size:13px; color:var(--sub); line-height:1.5; }
+  .step .face { width:56px; height:56px; border-radius:50%; background:#000; border:3px solid #3a3d44; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; }
+  .step b { color:var(--text); display:block; font-size:14px; }
+  ol.how { margin:0; padding-left:20px; color:var(--sub); font-size:14px; line-height:1.7; } ol.how b { color:var(--text); }
+  .plat.three { grid-template-columns:repeat(3,1fr); }
+  @media (max-width:520px) { .plat, .plat.three { grid-template-columns:repeat(2,1fr); } .steps { grid-template-columns:1fr; } .row2 { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -84,18 +106,49 @@
   <details class="sec" open>
     <summary>⬇️ 다운로드</summary>
     <div class="body">
-      <div class="btns">
-        <a class="btn" href="https://github.com/NightWingCat/dinopet-releases/releases/latest/download/DinoPet-mac.zip"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Mac 다운로드<small>macOS · .zip</small></a>
-        <a class="btn" href="https://github.com/NightWingCat/dinopet-releases/releases/latest/download/DinoPet-win-x64.exe"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 12.6H24V24H12.6z"/></svg>Windows 다운로드<small>Windows 10/11 · .exe</small></a>
-        <a class="btn" href="https://github.com/NightWingCat/dinopet-releases/releases/latest/download/DinoPet-android.apk"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg>Android 다운로드<small>폰 리모트 앱 · .apk</small></a>
+      <div class="plat">
+        <button class="pb" data-k="mac"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Mac<small>macOS · .zip</small></button>
+        <button class="pb" data-k="win"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 12.6H24V24H12.6z"/></svg>Windows<small>10/11 · .exe</small></button>
+        <button class="pb" data-k="android"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg>Android<small>DinoPhone · .apk</small></button>
+        <button class="pb" data-k="watch"><svg class="os" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="6"/><path d="M9 6l1-4h4l1 4M9 18l1 4h4l1-4M12 9v3l2 1"/></svg>워치<small>DinoWatch · Wear OS</small></button>
       </div>
-      <div class="notes">
-        • Mac: 압축을 풀고 DinoPet.app을 <b>우클릭 → 열기</b>로 처음 실행해 주세요.<br>
-        • Windows: "PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>을 눌러 주세요.<br>
-        • Android(폰 리모트, Android 8 이상): 받은 .apk를 열고 <b>이 출처의 앱 설치 허용</b>을 눌러 설치한 뒤, PC의 디노 우클릭 → <b>📱 폰 리모트 연결…</b>의 QR을 앱으로 찍어 주세요. (Mac·Windows 디노 모두 돼요.)<br>
-        • 설치한 뒤에는 디노 우클릭 → <b>업데이트 확인</b>으로 새 버전을 받을 수 있어요.
-      </div>
+      <div class="panel" id="p-mac"><h3>Mac 설치</h3><a class="btn" href="https://github.com/NightWingCat/dinopet-releases/releases/latest/download/DinoPet-mac.zip">⬇ Mac 다운로드 (.zip)</a>
+        <ol class="how"><li>압축을 풀어요.</li><li>DinoPet.app을 <b>우클릭 → 열기</b>로 처음 실행해요.</li><li>그 뒤엔 디노 우클릭 → <b>업데이트 확인</b>으로 새 버전을 받아요.</li></ol></div>
+      <div class="panel" id="p-win"><h3>Windows 설치</h3><a class="btn" href="https://github.com/NightWingCat/dinopet-releases/releases/latest/download/DinoPet-win-x64.exe">⬇ Windows 다운로드 (.exe)</a>
+        <ol class="how"><li>받은 .exe를 실행해요.</li><li>"PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>을 눌러요.</li><li>그 뒤엔 디노 우클릭 → <b>업데이트 확인</b>으로 새 버전을 받아요.</li></ol></div>
+      <div class="panel" id="p-android"><h3>DinoPhone (Android 8 이상)</h3><a class="btn" href="https://github.com/NightWingCat/dinopet-releases/releases/latest/download/DinoPet-android.apk">⬇ DinoPhone 다운로드 (.apk)</a>
+        <ol class="how"><li>받은 .apk를 열고 <b>이 출처의 앱 설치 허용</b>을 눌러 설치해요.</li><li>PC의 디노 우클릭 → <b>📱 폰 리모트 연결…</b>의 QR을 앱으로 찍어요(Mac·Windows 모두 돼요).</li></ol></div>
+      <div class="panel" id="p-watch"><h3>⌚ DinoWatch</h3>
+        <div class="req"><span>갤럭시워치4 이후</span><span>Wear OS 3 이상</span><span>안드로이드 폰 + DinoPhone 필요</span></div>
+        <div class="row2"><a class="btn" id="watch-dl" href="https://github.com/NightWingCat/dinopet-releases/releases/latest/download/DinoWatch.apk">⬇ 워치 앱 받기 (.apk)</a><a class="btn ghost" id="watch-copy" href="#">🔗 주소 복사</a></div>
+        <div class="steps">
+          <div class="step"><div class="face">⚙️</div><b>1. 워치 준비</b>설정 → 개발자 옵션 → 무선 디버깅 켜기</div>
+          <div class="step"><div class="face"><img src="dino.png" style="width:32px;image-rendering:pixelated"></div><b>2. PC 디노가 설치</b>디노 우클릭 → ⌚ 워치에 디노 넣기 → 화면의 숫자 입력</div>
+          <div class="step"><div class="face">✓</div><b>3. 끝</b>폰에 붙은 디노들이 워치에 그대로 보여요</div>
+        </div>
+        <ol class="how" style="list-style:none;padding:0"><li>• 업데이트: 새 버전은 저절로 받아요. 안 되면 폰이 알려 주고, 2번처럼 다시 설치해요.</li><li>• 폰의 DinoPhone에서도 <b>⌚ 워치에 디노 넣기</b>로 같은 안내를 볼 수 있어요.</li></ol></div>
     </div>
+<script>
+// ⬇️ 3.0: one row of buttons, each opens its own panel; the visitor's device opens first. WATCH=false hides the ⌚ button and panel (3 buttons).
+(function () {
+  var WATCH = true;
+  if (!WATCH) { var wb = document.querySelector('.pb[data-k="watch"]'), wp = document.getElementById('p-watch'); if (wb) wb.remove(); if (wp) wp.remove(); document.querySelector('.plat').classList.add('three'); }
+  var ua = navigator.userAgent, want = new URLSearchParams(location.search).get('sel');
+  var k = want && document.querySelector('.pb[data-k="' + want + '"]') ? want : (/Android/.test(ua) ? 'android' : /Win/.test(ua) ? 'win' : 'mac');
+  function pick(x) {
+    document.querySelectorAll('.pb').forEach(function (b) { var on = b.dataset.k === x; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + x); });
+  }
+  document.querySelectorAll('.pb').forEach(function (b) { b.type = 'button'; b.onclick = function () { pick(b.dataset.k); }; });
+  pick(k);
+  var c = document.getElementById('watch-copy'), dl = document.getElementById('watch-dl');
+  if (c && dl) c.onclick = function (e) {
+    e.preventDefault();
+    var done = function () { c.textContent = '✓ 복사했어요'; setTimeout(function () { c.textContent = '🔗 주소 복사'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(dl.href).then(done, function () { prompt('주소를 복사해 주세요', dl.href); }); else prompt('주소를 복사해 주세요', dl.href);
+  };
+})();
+</script>
   </details>
 
   <details class="sec" id="updates">
@@ -113,7 +166,7 @@
     </div>
   </details>
 
-  <footer>© 2026 NightWingCat. All rights reserved. · 글꼴: Pretendard (<a href="Pretendard-OFL.txt">OFL</a>) · <a href="https://github.com/NightWingCat/dinopet-releases/blob/main/LICENSE">License</a></footer>
+  <footer>© 2026 NightWingCat. All rights reserved. · 글꼴: Pretendard (<a href="Pretendard-OFL.txt">OFL</a>) · <a href="terms.html">이용 약관</a> · <a href="privacy.html">개인정보 처리방침</a> · 문의 <a href="mailto:dinopet-support@googlegroups.com">dinopet-support@googlegroups.com</a></footer>
 </main>
 <script>
 (function () {
