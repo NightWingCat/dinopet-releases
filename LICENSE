@@ -1,45 +1,98 @@
-DinoPet — Proprietary License (독점 라이선스)
+DinoPet — Proprietary License v3 (독점 라이선스 v3)
 Copyright (c) 2026 NightWingCat. All rights reserved.
 
 This software is proprietary. Reverse engineering, decompiling, disassembling or
 modifying it is prohibited without the copyright holder's written permission.
 
 [English]
-1. Ownership. DinoPet (the macOS app, the Windows app, their source code, images and
-   texts) is owned by NightWingCat (the "Copyright Holder"). No rights are granted
-   except those written below.
-2. Who may use it. Only the Copyright Holder and people the Copyright Holder has
-   permitted in writing may install and run DinoPet.
-3. Prohibited, to the maximum extent permitted by applicable law, unless the
-   Copyright Holder has given written permission:
-   (a) reverse engineering, decompiling or disassembling the app or any part of it;
-   (b) modifying, translating or creating derivative works;
-   (c) copying, redistributing, selling, renting, publishing or sharing the app or its
-       source code;
+1. Ownership. DinoPet (the macOS app, the Windows app, the Android remote app, their
+   source code, images and texts) is owned by NightWingCat (the "Copyright Holder"). No
+   rights are granted except those written below.
+2. Who may use it. Anyone who gets DinoPet from its official download site may install it
+   on their own devices and use it for personal purposes.
+3. Prohibited, to the maximum extent permitted by applicable law, unless the Copyright
+   Holder has given written permission:
+   (a) analyzing, reverse engineering, decompiling, disassembling or deobfuscating the
+       app or any part of it;
+   (b) modifying, tampering with, translating or creating derivative works, or
+       distributing a modified build;
+   (c) copying, cloning, redistributing, selling, renting, publishing or sharing the app
+       or its source code;
    (d) removing or changing this license or any copyright notice;
-   (e) using the source code, images or texts to train or build other software or
-       AI models.
+   (e) using the source code, images or texts to train or build other software or AI
+       models, or directing or helping any person or automated tool (including AI
+       assistants) to do any of the above;
+   (f) accessing another person's dino, DinoPet account or device without their
+       permission.
 4. Where a law (for example the Korean Copyright Act's exceptions for program
-   interoperability) allows something this license prohibits, only that legal minimum
-   is allowed, and only for the purpose the law states.
-5. No warranty. DinoPet is provided "as is", without warranty of any kind. The
-   Copyright Holder is not liable for any damage arising from its use.
-6. Ending. Any breach ends the permission to use DinoPet; the app and copies must then
+   interoperability) allows something this license prohibits, only that legal minimum is
+   allowed, and only for the purpose the law states.
+5. Using Claude inside DinoPet. DinoPet runs the official Claude Code that you installed
+   and signed in to yourself; it does not sign you in or pay for you. Your use of Claude
+   through DinoPet must follow Anthropic's Usage Policy
+   (https://www.anthropic.com/legal/aup) — no unauthorized access or bypassing security.
+   What you send to Claude goes to your own Claude account and is not stored in your
+   DinoPet account.
+6. No warranty. DinoPet is provided "as is", without warranty of any kind. The Copyright
+   Holder is not liable for any damage arising from its use.
+7. Ending. Any breach ends the permission to use DinoPet; the app and copies must then
    be deleted.
+8. The optional DinoPet account has its own terms, shown when you first turn it on.
+   Personal data is handled as described in the Privacy Policy.
 
 [한국어]
-1. 권리. DinoPet(맥 앱, Windows 앱, 소스 코드, 그림, 문구)의 저작권은 NightWingCat(이하
-   "저작권자")에게 있어요. 아래에 적은 것 말고는 어떤 권리도 주지 않아요.
-2. 사용할 수 있는 사람. 저작권자 본인과, 저작권자가 서면으로 허락한 사람만 DinoPet을
-   설치하고 실행할 수 있어요.
+1. 권리. DinoPet(맥 앱, Windows 앱, 안드로이드 리모트 앱, 소스 코드, 그림, 문구)의
+   저작권은 NightWingCat(이하 "저작권자")에게 있어요. 아래에 적은 것 말고는 어떤 권리도
+   주지 않아요.
+2. 사용할 수 있는 사람. 공식 다운로드 사이트에서 DinoPet을 받은 사람은 자기 기기에 설치해
+   개인 용도로 쓸 수 있어요.
 3. 금지(법이 허용하는 최대 범위에서, 저작권자의 서면 허락이 없는 경우):
-   (가) 리버스 엔지니어링, 디컴파일, 디스어셈블
-   (나) 수정, 번역, 2차 저작물 만들기
-   (다) 복제, 재배포, 판매, 대여, 공개, 공유
+   (가) 분석, 리버스 엔지니어링, 디컴파일, 디스어셈블, 난독화 해제
+   (나) 변조, 수정, 번역, 2차 저작물 만들기, 고친 빌드 배포
+   (다) 복제, 복사, 재배포, 판매, 대여, 공개, 공유
    (라) 이 라이선스나 저작권 표시를 지우거나 바꾸기
-   (마) 소스 코드·그림·문구를 다른 소프트웨어나 AI 모델을 만들거나 학습시키는 데 쓰기
-4. 법(예: 저작권법의 프로그램 호환을 위한 역분석 예외)이 허용하는 경우에는, 법이 정한
-   목적과 최소 범위에서만 허용돼요.
-5. 보증 없음. DinoPet은 "있는 그대로" 제공되며, 사용으로 생긴 손해에 저작권자는 책임지지
+   (마) 소스 코드·그림·문구를 다른 소프트웨어나 AI 모델을 만들거나 학습시키는 데 쓰기, 또는 다른
+       사람이나 자동 도구(AI 비서 포함)에게 위 행위를 시키거나 돕기
+   (바) 다른 사람의 디노·디노 계정·기기에 허락 없이 접근하기
+4. 법(예: 저작권법의 프로그램 호환을 위한 역분석 예외)이 허용하는 경우에는, 법이 정한 목적과 최소
+   범위에서만 허용돼요.
+5. 디노 안에서 Claude 쓰기. 디노는 사용자가 직접 설치하고 로그인한 공식 Claude Code를
+   실행만 해요. 로그인이나 결제를 대신하지 않아요. 디노로 Claude를 쓸 때도 Anthropic 이용
+   정책(https://www.anthropic.com/legal/aup)을 지켜야 하고, 허락 없는
+   접근이나 보안 우회에 쓰면 안 돼요. Claude로 보낸 내용은 사용자의 Claude 계정으로 가고,
+   디노 계정에는 남지 않아요.
+6. 보증 없음. DinoPet은 "있는 그대로" 제공되며, 사용으로 생긴 손해에 저작권자는 책임지지
    않아요.
-6. 종료. 위반하면 사용 허락은 끝나고, 앱과 복사본을 지워야 해요.
+7. 종료. 위반하면 사용 허락은 끝나고, 앱과 복사본을 지워야 해요.
+8. 선택 기능인 디노 계정은 처음 켤 때 따로 보여 주는 약관을 따라요. 개인정보는 개인정보 처리방침에
+   적힌 대로 다뤄요.
+
+---
+
+디노 계정 이용 동의 (선택 기능)
+
+1. 선택. 구글 계정 연결은 원하는 사람만 해요. 연결하지 않으면 아무것도 올리지 않고, 저장 방식도
+   그대로예요.
+2. 받는 것.
+   - 로그인 확인용: 구글 계정 번호(uid)·이메일·이름(Firebase 인증).
+   - 동의 화면에서 켠 것만 아래를 받아요.
+   - 기기 정보: 종류·OS·앱 버전·기기 이름, 폰 리모트 자동 연결용 공개키와 연결한 폰의 기기 번호·릴레이
+     주소. 폰 앱을 다시 설치해도 같은 폰으로 알아보기 위해, 기기 식별 값을 되돌릴 수 없는 짧은
+     값(해시)으로 바꿔 기기 정보에 저장해요.
+   - 디노 정보: 이름·모습 종류·함께한 날·친밀도.
+   - 기억장: 성격·기억하는 이야기와 5줄 이하 대화 요약.
+   - 디노 설정, 디노톡 친구 이름 목록.
+   - 고른 파일럿과 CLI 작업구성(어른 모드만). 비밀번호·토큰·키·쿠키·인증 헤더·이메일·전화번호·다른
+     사용자 폴더 경로처럼 보이는 것이 있으면 그 파일럿은 통째로 빼고, 뺀 것을 화면에 알려 줘요.
+3. 받지 않는 것. 연결 열쇠·짝짓기 키·방 번호·개인키(폰 리모트 자동 연결은 공개키만 올리고, 방과
+   열쇠는 두 기기가 각자 계산해요), 로그인 토큰, 비밀번호, 대화 원문, Claude로 보낸 내용, 디노톡 대화·파일,
+   화면 기록, 파일럿 활동 기록, 지갑, 일기.
+4. 쓰는 곳. 내 기기들의 디노를 맞추고 보관하는 데만 써요. 광고·판매·AI 학습에 쓰지 않아요.
+   다른 기기의 디노와 이름·성격을 같이 쓰는 것은 처음에 꺼져 있고, 사용자가 켤 때만 맞춰요. 다른
+   기기에서 온 파일럿은 추천으로만 보이고, 사용자가 한 번 확인하기 전에는 실행하지 않아요.
+   연결하는 동안 Claude 기억장(Claude 문서)에는 더 쓰지 않고 지우지도 않아요. 연결을 끊으면 다시 써요.
+5. 보관하는 곳. Google Firebase. 데이터베이스는 서울(asia-northeast3)에 있고, 로그인 처리는 국외
+   (미국 등)에서 될 수 있어요. 규칙으로 본인만 읽고 쓸 수 있게 막아요. 종단간 암호화는 아니에요.
+6. 지우기. 항목을 끄면 그 사본을, 기기 연결을 끊으면 그 기기의 사본을, 탈퇴하면 모든 사본과 로그인
+   정보를 바로 지워요. 각 기기의 디노와 기억은 그대로 남아요.
+7. 어린이. 만 14세 미만은 보호자(법정대리인)가 보호자 본인의 구글 계정으로 연결하고 동의해야 해요.
