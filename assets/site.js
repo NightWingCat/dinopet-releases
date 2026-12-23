@@ -52,7 +52,7 @@ document.getElementById('top').innerHTML =
  '<a class="srow lg" role="button" tabindex="0" aria-expanded="false">' + ic('globe') + '언어<span class="r">한국어' + ic('down', 'chev') + '</span></a><div class="sub-lang">' + langs + '</div></div></nav><div class="scrim"></div>';
 document.getElementById('foot').innerHTML = '<footer><div class="wrap in"><span>© 2026 NightWingCat. All rights reserved. · 글꼴: <a href="' + root + 'Pretendard-OFL.txt">Pretendard (OFL)</a></span>' +
  '<span class="links"><a href="' + root + 'terms.html">이용 약관</a><a href="' + root + 'privacy.html">개인정보 처리방침</a>' +
- '<a href="mailto:dinopet-support@googlegroups.com">문의</a><a href="https://github.com/NightWingCat/dinopet-admin/releases/latest" rel="nofollow">관리자 로그인</a></span></div></footer>';
+ '<a href="mailto:dinopet-support@googlegroups.com">문의</a></span></div></footer>';
 document.querySelectorAll('[data-ic]').forEach(function (e) { e.outerHTML = ic(e.dataset.ic, e.className); });
 document.querySelectorAll('[data-os]').forEach(function (e) { e.outerHTML = '<svg class="os" viewBox="0 0 24 24" aria-hidden="true">' + OS[e.dataset.os] + '</svg>'; });
 
@@ -80,7 +80,7 @@ if (q.get('w')) { document.documentElement.style.width = q.get('w') + 'px'; docu
 var cards = document.querySelectorAll('.dc');
 if (cards.length) {
   var ua = navigator.userAgent, want = q.get('sel');
-  var k = want && document.querySelector('.dc[data-k="' + want + '"]') ? want : (/Android/.test(ua) ? 'android' : /Win/.test(ua) ? 'win' : /Mac/.test(ua) ? 'mac' : '');
+  var k = want && document.querySelector('.dc[data-k="' + want + '"]') ? want : (/iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? '' : /Android/.test(ua) ? 'android' : /Win/.test(ua) ? 'win' : /Mac/.test(ua) ? 'mac' : '');
   cards.forEach(function (c) { c.classList.toggle('on', c.dataset.k === k); });
 }
 var list = document.getElementById('ulist');
