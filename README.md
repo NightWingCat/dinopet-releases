@@ -4,7 +4,7 @@
 
 - 다운로드 페이지: https://nightwingcat.github.io/dinopet-releases/
 - 최신 버전: [Releases](https://github.com/NightWingCat/dinopet-releases/releases/latest)
-  - Mac: `DinoPet-mac.zip` (압축을 풀고 DinoPet.app을 **우클릭 → 열기**)
+  - Mac: `DinoPet-mac.zip` (압축을 풀고 DinoPet.app을 열어요. 막히면 macOS 15 이상은 **시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기**, macOS 13·14는 **우클릭 → 열기**)
   - Windows: `DinoPet-win-x64.exe` ([.NET 8 데스크톱 런타임](https://dotnet.microsoft.com/download/dotnet/8.0) 필요, SmartScreen 창이 뜨면 **추가 정보 → 실행**)
   - `SHA256SUMS`: 파일 확인용 해시
 
