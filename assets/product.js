@@ -26,22 +26,27 @@
     play();
     cnt.lastChild.textContent = n + '장 중 ' + (i + 1) + '장: ' + name(pages[i]);
   }
-  // the last page lights its icons up each time its circle comes into view: at least half of it must be on the screen (on a phone the dots stand below a long
-  // card, so the motion could end before the circle was seen). Until then it waits dim (.wait, which lights up by itself after a while). At rest (neither
+  // the last page lights its icons up each time its circle comes into view: all five icons must be on the screen, or half of the circle where the
+  // screen is too low for that (on a phone the dots stand below a long card, so the motion could end before the circle was seen). Until then it waits dim (.wait, which lights up by itself after a while). At rest (neither
   // class) everything is lit with its halo, so whatever stops the motion — its end, leaving the page or the tab, a stalled start — only ever takes them away
   var fin = box.querySelector('.fin'), ring = fin && fin.querySelector('.ring'), late = 0, seen = false, done = false;
   function rest() { clearTimeout(late); if (fin) fin.classList.remove('play', 'wait'); }
-  function start() { rest(); done = true; fin.classList.add('play'); late = setTimeout(rest, 4500); }
+  function start() { rest(); done = true; fin.classList.add('play'); late = setTimeout(rest, 5200); }
   function play() {   // the page was opened (or left)
     rest(); done = false; if (!fin || pages[at] !== fin || document.hidden) return;
     if (!eye || seen) start(); else fin.classList.add('wait');
   }
   var eye = ring && 'IntersectionObserver' in window && new IntersectionObserver(function (es) {
     var r = es[es.length - 1].intersectionRatio, open = pages[at] === fin && !document.hidden;
-    if (r >= .5) { seen = true; if (open && !done) start(); }
+    if (r >= .5 && whole()) { seen = true; if (open && !done) start(); }
     else if (r < .1) { seen = false; if (open && done) { rest(); done = false; fin.classList.add('wait'); } }   // out of sight: once more when it comes back
-    else seen = seen && r >= .5;
-  }, { threshold: [0, .1, .5] });
+    else seen = false;
+  }, { threshold: [0, .1, .5, .55, .6, .65, .7, .75, .8, .85, .9, .95, 1] });
+  function whole() {
+    var top = Infinity, low = -Infinity, h = window.innerHeight;
+    [].forEach.call(ring.querySelectorAll('li'), function (l) { var b = l.getBoundingClientRect(); top = Math.min(top, b.top); low = Math.max(low, b.bottom); });
+    return low - top > h - 8 || top >= 0 && low <= h;
+  }
   if (eye) eye.observe(ring);
   if (fin) fin.addEventListener('animationend', function (e) { if (e.animationName === 'pghalo') rest(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) rest(); });
