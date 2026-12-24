@@ -107,7 +107,7 @@ h2.psec small { font-size:14.5px; font-weight:400; color:var(--sub); }
   .play .ring li::after { animation:pghalo 1.5s ease-in-out 2.75s backwards, pgglow .6s ease-out var(--at); }   /* its own short glow first, the halo of all five after */
   .play .ring::before { animation:pgline .6s ease-out 2.75s backwards; }
   .play .ring li { animation:pgall .8s ease-in-out 2.75s; }   /* the five grow together at the end */
-  .play .ring li svg.hoop { animation:pghoop 3.4s linear var(--at); }
+  .play .ring li svg.hoop { animation:pgdraw .45s ease-out var(--at) both, pgshow .05s linear var(--at) both, pgout .6s ease-in-out 3.55s forwards; }   /* drawn one after another, gone all five together, before the halo ends (its end takes .play away) */
   .play .eater span { animation:pgchew .7s step-end 2.75s; }
 }
 @media (prefers-reduced-motion:no-preference) {
@@ -116,7 +116,7 @@ h2.psec small { font-size:14.5px; font-weight:400; color:var(--sub); }
 @keyframes pgdimi { from { color:#5F646D; } } @keyframes pgdimn { from { color:#8E939C; } } @keyframes pgdimh { from { opacity:0; } } @keyframes pgdiml { from { opacity:.45; } }
 @keyframes pghalo { 0% { opacity:0; transform:scale(.7); animation-timing-function:ease-out; } 43% { opacity:1; transform:scale(1.12); } 100% { opacity:var(--lit); transform:none; } }
 @keyframes pgall { 40% { transform:scale(1.18); } }
-@keyframes pghoop { 0% { opacity:1; stroke-dashoffset:176; } 13% { opacity:1; stroke-dashoffset:0; } 74% { opacity:1; stroke-dashoffset:0; } 100% { opacity:0; stroke-dashoffset:0; } }
+@keyframes pgdraw { from { stroke-dashoffset:176; } to { stroke-dashoffset:0; } } @keyframes pgshow { from { opacity:0; } to { opacity:1; } } @keyframes pgout { from { opacity:1; } to { opacity:0; } }
 @keyframes pgline { from { opacity:.45; } }
 @keyframes pgicon { 0% { color:#5F646D; transform:none; } 45% { color:#fff; transform:scale(1.38); } 100% { color:#fff; transform:none; } }
 @keyframes pgname { from { color:#8E939C; } }
