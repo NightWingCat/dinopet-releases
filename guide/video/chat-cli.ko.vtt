@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.800 line:92% position:50% align:center
+1단계 · 디노를 오른쪽 클릭하고 CLI에서 연결해요.
+
+2
+00:00:05.800 --> 00:00:11.100 line:92% position:50% align:center
+2단계 · 골뱅이를 치고 말을 보낼 CLI를 골라요.
+
+3
+00:00:11.100 --> 00:00:16.400 line:92% position:50% align:center
+3단계 · 할 말을 보내면 그 CLI의 답이 돌아와요.
+
+4
+00:00:16.400 --> 00:00:22.900 line:92% position:50% align:center
+4단계 · 빗금을 치고 할 일을 골라요.
+
+5
+00:00:22.900 --> 00:00:28.200 line:92% position:50% align:center
+5단계 · /usage를 보내면 Claude 사용량이 바로 보여요.
+
+6
+00:00:28.200 --> 00:00:33.500 line:92% position:50% align:center
+6단계 · /model을 보내고 디노가 쓸 Claude를 골라요.
+

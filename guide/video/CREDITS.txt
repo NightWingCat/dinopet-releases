@@ -1,0 +1,22 @@
+DinoPet 가이드 영상 — 목소리와 음악
+
+■ 목소리 (AI가 만든 목소리예요. 사람이 녹음한 것이 아니에요)
+  Supertonic 3, 내장 목소리 F1 — © 2026 Supertone Inc.
+  모델: https://huggingface.co/supertone-oss-archive/supertonic-3
+  라이선스: BigScience Open RAIL-M (2022-08-18)
+  https://huggingface.co/supertone-oss-archive/supertonic-3/blob/main/LICENSE
+    5. "Use may include creating any content with, finetuning, updating, running, training,
+        evaluating and/or reparametrizing the Model."
+    6. "Except as set forth herein, Licensor claims no rights in the Output You generate using the Model."
+    Attachment A (e): 기계가 만든 것임을 밝혀야 해요 → 이 글, 영상 아래 줄, 사이트 바닥글에 밝혔어요.
+  소리는 컴퓨터 안에서 만들었고, 모델 파일은 이 사이트에 없어요.
+
+■ 음악
+  "peaceful theme" — pebonius
+  https://opengameart.org/content/peaceful-theme
+  라이선스: CC0 1.0 (Public Domain Dedication) https://creativecommons.org/publicdomain/zero/1.0/
+    올린이의 글: "im uploading with cc0 ... you can credit me by linking to my itch page
+    https://pebonius.itch.io/ , or to this here page, or you can not credit at all bc its cc0"
+  바꾼 것: 소리를 작게 하고, 말할 때 더 줄이고, 앞뒤를 서서히 커지고 작아지게 했어요.
+
+  라이선스 확인: 2026-12-24

@@ -22,6 +22,10 @@ var P = {
  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
  eyeoff:'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24M1 1l22 22"/>',
  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+ user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+ google:'<path d="M21 12.2H12.4M21 12.2a9 9 0 1 1-2.7-6.4"/>',
+ play:'<circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/>',
+ share:'<path d="M17 3l4 4-4 4M21 7H8M7 21l-4-4 4-4M3 17h13"/>',
  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
  pen:'<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>'
 };
@@ -50,11 +54,17 @@ document.getElementById('top').innerHTML =
  (PRODUCT ? '<a class="srow' + (cur === 'product' ? ' cur' : '') + '" href="' + root + PRODUCT + '">' + ic('monitor') + 'Product' + here('product') + '</a>' : '') +
  '<a class="srow' + (cur === 'guide' ? ' cur' : '') + '" href="' + root + 'guides.html">' + ic('book') + '시작 가이드' + here('guide') + '</a><hr>' +
  '<a class="srow lg" role="button" tabindex="0" aria-expanded="false">' + ic('globe') + '언어<span class="r">한국어' + ic('down', 'chev') + '</span></a><div class="sub-lang">' + langs + '</div></div></nav><div class="scrim"></div>';
-document.getElementById('foot').innerHTML = '<footer><div class="wrap in"><span>© 2026 NightWingCat. All rights reserved. · 글꼴: <a href="' + root + 'Pretendard-OFL.txt">Pretendard (OFL)</a></span>' +
+document.getElementById('foot').innerHTML = '<footer><div class="wrap in"><span>© 2026 NightWingCat. All rights reserved. · 글꼴: <a href="' + root + 'Pretendard-OFL.txt">Pretendard (OFL)</a> · 가이드 영상 목소리: <a href="' + root + 'guide/video/CREDITS.txt">Supertonic 3 (AI 목소리, OpenRAIL-M)</a> · 음악: <a href="https://opengameart.org/content/peaceful-theme" target="_blank" rel="noopener">peaceful theme, pebonius (CC0)</a></span>' +
  '<span class="links"><a href="' + root + 'terms.html">이용 약관</a><a href="' + root + 'privacy.html">개인정보 처리방침</a>' +
  '<a href="mailto:dinopet-support@googlegroups.com">문의</a></span></div></footer>';
 document.querySelectorAll('[data-ic]').forEach(function (e) { e.outerHTML = ic(e.dataset.ic, e.className); });
 document.querySelectorAll('[data-os]').forEach(function (e) { e.outerHTML = '<svg class="os" viewBox="0 0 24 24" aria-hidden="true">' + OS[e.dataset.os] + '</svg>'; });
+
+// a Korean particle never starts a line alone after a bracket or a quote ('[다시 확인]' + '을')
+(function () {
+  var w = document.createTreeWalker(document.querySelector('main') || B, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) if (/[\])’”][가-힣]/.test(n.data)) n.data = n.data.replace(/([\])’”])(?=[가-힣])/g, '$1\u2060');
+})();
 
 // menus: 언어 ▾ (PC) and ☰ (phone); a click outside or Esc closes
 function set(cls, on) {
@@ -118,6 +128,7 @@ if (list) (function () {
   if (location.hash === '#updates' || q.get('updates')) show(true, location.hash === '#updates');
   fetch('updates.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
     data = Array.isArray(j) ? j : []; render();
+    if (location.hash === '#updates' && !box.hidden) box.scrollIntoView({ block: 'start' });   // the page was too short to scroll before the list came
     // 📱 the Android button gives DinoPet_<version>.apk from 1.42.1 on
     var v = data[0] && data[0].version, a = document.querySelector('a[href$="DinoPet-android.apk"]');
     function num(s) { var p = String(s).split('.'); return (+p[0] || 0) * 10000 + (+p[1] || 0) * 100 + (+p[2] || 0); }
@@ -151,7 +162,7 @@ if (pages.length > 1) (function () {
   function btn(cls, icon, label) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label); b.innerHTML = ic(icon); return b; }
   var prev = btn('sta p', 'left', '이전 단계'), next = btn('sta n', 'right', '다음 단계'), bar = document.createElement('div'), dots = document.createElement('div'), cnt = document.createElement('span');
   bar.className = 'stb'; dots.className = 'dots'; cnt.className = 'stc'; cnt.setAttribute('aria-live', 'polite'); cnt.setAttribute('aria-atomic', 'true');
-  pages.forEach(function (p, i) { var d = document.createElement('button'); d.type = 'button'; d.className = 'dot'; d.textContent = i + 1; d.setAttribute('aria-label', (i + 1) + '단계 보기'); d.onclick = function () { go(i); }; dots.appendChild(d); });
+  pages.forEach(function (p, i) { var d = document.createElement('button'); d.type = 'button'; d.className = 'dot'; d.textContent = i + 1; d.setAttribute('aria-label', (i + 1) + '단계 보기'); d.onclick = function () { pick(i); }; dots.appendChild(d); });
   bar.appendChild(dots); bar.appendChild(cnt); stp.insertBefore(prev, rows); stp.appendChild(next); stp.appendChild(bar); stp.classList.add('js');
   function go(i) {
     i = Math.max(0, Math.min(n - 1, i)); if (i === at) return;
@@ -160,18 +171,20 @@ if (pages.length > 1) (function () {
     prev.disabled = i === 0; next.disabled = i === n - 1; at = i;
     cnt.innerHTML = '<span aria-hidden="true">' + (i + 1) + ' / ' + n + '</span><span class="sr">' + n + '단계 중 ' + (i + 1) + '단계</span>';
   }
-  window.stepGo = go; prev.onclick = function () { go(at - 1); }; next.onclick = function () { go(at + 1); };
+  // a step the visitor chose is kept in the address (reload and a copied link open the same step; no extra Back presses)
+  function pick(i) { go(i); if (window.history && history.replaceState) history.replaceState(history.state, '', '#s' + (at + 1)); }
+  window.stepGo = pick; prev.onclick = function () { pick(at - 1); }; next.onclick = function () { pick(at + 1); };
   function even() { stp.style.removeProperty('--rth'); var h = 0; pages.forEach(function (p) { h = Math.max(h, p.querySelector('.rt').offsetHeight); }); stp.style.setProperty('--rth', h + 'px'); measure(); }
   function inView() { var r = stp.getBoundingClientRect(), vh = window.innerHeight; return Math.min(r.bottom, vh) - Math.max(r.top, 0) >= Math.min(r.height, vh) * 0.5; }
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' || e.altKey || e.ctrlKey || e.metaKey) return;
     var t = e.target, tag = t && t.tagName; if (/^(INPUT|TEXTAREA|SELECT|VIDEO)$/.test(tag) || t.isContentEditable) return;
     if (!stp.contains(t) && !inView()) return;
-    go(at + (e.key === 'ArrowRight' ? 1 : -1)); e.preventDefault();
+    pick(at + (e.key === 'ArrowRight' ? 1 : -1)); e.preventDefault();
   });
   var sx = 0, sy = 0;   // swipe: sideways only, so the page still scrolls up and down
   rows.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-  rows.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) go(at + (dx < 0 ? 1 : -1)); }, { passive: true });
+  rows.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) pick(at + (dx < 0 ? 1 : -1)); }, { passive: true });
   var h = /^#s(\d+)$/.exec(location.hash); go(+(q.get('step') || (h && h[1]) || 1) - 1);
   window.addEventListener('hashchange', function () { var m = /^#s(\d+)$/.exec(location.hash); if (m) go(+m[1] - 1); });
   window.addEventListener('resize', even); window.addEventListener('load', even); setTimeout(even, 0);
