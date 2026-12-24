@@ -71,7 +71,7 @@ h2.psec small { font-size:14.5px; font-weight:400; color:var(--sub); }
 /* ── the last page: a true circle — five icons 72° apart; its centre holds one group: the small dino, the two lines, Download (and on wide screens the plan line) ──
    --r: the radius · --t: from the top of .ring down to the circle's highest point (half an icon and the first name)
    --cx/--cy: the icon's place on the circle (in radii, from the centre) · --n: its turn to light up, clockwise from the top */
-.feat.fin { --r:208px; --ic:40px; --t:calc(var(--ic) / 2 + 22px); --up:24px; --py:78px; --halo:26px; --lit:.55;
+.feat.fin { --r:208px; --ic:40px; --gap:8px; --t:calc(var(--ic) / 2 + 29px); --up:24px; --py:78px; --halo:26px; --lit:.55;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; text-align:center; padding:10px 24px 12px; }
 .ring { position:relative; z-index:0; width:calc(var(--r) * 2); height:calc(var(--r) * 2 + var(--t) + 6px); flex:none; }
 .ring::before { content:""; position:absolute; z-index:-2; left:0; top:var(--t); width:calc(var(--r) * 2); height:calc(var(--r) * 2); border:1px dashed #A3A9B3; border-radius:50%; }
@@ -82,12 +82,13 @@ h2.psec small { font-size:14.5px; font-weight:400; color:var(--sub); }
 .ring li:nth-child(3) { --n:2; --cx:.588; --cy:.809; }
 .ring li:nth-child(4) { --n:3; --cx:-.588; --cy:.809; }
 .ring li:nth-child(5) { --n:4; --cx:-.951; --cy:-.309; }
-.ring li::before { content:""; position:absolute; z-index:-1; inset:-8px; background:var(--panel); border-radius:50%; }   /* the line stops around each icon and name */
-.ring li svg.ic { position:relative; z-index:3; display:block; width:var(--ic); height:var(--ic); color:#fff; stroke-width:1.5; }
-.ring li span { position:absolute; left:-100px; right:-100px; top:calc(100% + 1px); width:max-content; margin:0 auto; padding:0 5px; white-space:nowrap; }   /* no transform here: the words lie over the halo, their backing (next line) under it */
+.ring li::before { content:""; position:absolute; z-index:-1; inset:-10px; background:var(--panel); border-radius:50%; }   /* the line stops around each icon and name */
+.ring li svg.ic { overflow:visible;   /* the paper plane is moved by hand: its three tips are equally far from the middle, not its box */
+  position:relative; z-index:3; display:block; width:var(--ic); height:var(--ic); color:#fff; stroke-width:1.5; }
+.ring li span { position:absolute; left:-100px; right:-100px; top:calc(100% + var(--gap)); width:max-content; margin:0 auto; padding:0 5px; white-space:nowrap; }   /* no transform here: the words lie over the halo, their backing (next line) under it */
 .ring li span::before { content:""; position:absolute; z-index:-1; inset:0; background:var(--panel); }
-.ring li:nth-child(1) span { top:auto; bottom:calc(100% + 1px); }   /* above the icon */
-.ring li:nth-child(2) span, .ring li:nth-child(5) span { top:0; bottom:0; height:max-content; margin:auto 0; left:calc(100% + 1px); right:auto; } .ring li:nth-child(5) span { left:auto; right:calc(100% + 1px); }   /* at the sides: beside the icon */
+.ring li:nth-child(1) span { top:auto; bottom:calc(100% + var(--gap)); }   /* above the icon */
+.ring li:nth-child(2) span, .ring li:nth-child(5) span { top:0; bottom:0; height:max-content; margin:auto 0; left:calc(100% + var(--gap)); right:auto; } .ring li:nth-child(5) span { left:auto; right:calc(100% + var(--gap)); }   /* at the sides: beside the icon */
 .core { position:absolute; left:50%; top:calc(var(--t) + var(--r) - var(--up)); transform:translate(-50%, -50%); display:flex; flex-direction:column; align-items:center; }
 .fin h3 { font-size:21px; line-height:26px; margin:0; white-space:nowrap; }
 .fin .big { font-size:37px; font-weight:700; line-height:44px; margin:0; white-space:nowrap; }
@@ -96,7 +97,7 @@ h2.psec small { font-size:14.5px; font-weight:400; color:var(--sub); }
 .fin .btn { height:48px; padding:0 26px; font-size:17px; margin-top:16px; }
 .fin .small { position:absolute; left:50%; top:calc(var(--t) + var(--r) + var(--py)); transform:translateX(-50%); margin:0; color:var(--sub); font-size:13.5px; line-height:1.36; white-space:nowrap; } .fin .small span { display:block; }
 .ring li::after { content:""; position:absolute; z-index:-1; inset:calc(var(--halo) * -1); border-radius:50%; background:url("../product/halo.png") center / 100% 100% no-repeat; opacity:var(--lit); }   /* the halo behind the icon: a picture, because Samsung Internet's own dark mode repaints a light CSS gradient to near black */
-.ring li svg.hoop { position:absolute; z-index:-1; inset:-6px; width:calc(100% + 12px); height:calc(100% + 12px); fill:none; stroke:#C9CEFF; stroke-width:2.4; stroke-linecap:round; stroke-dasharray:176; opacity:0; transform:rotate(-90deg); pointer-events:none; }   /* drawn round each icon as it lights: a shape, so the turn is seen without its colour too */
+.ring li svg.hoop { position:absolute; z-index:-1; inset:-8px; width:calc(100% + 16px); height:calc(100% + 16px); fill:none; stroke:#C9CEFF; stroke-width:2.4; stroke-linecap:round; stroke-dasharray:176; opacity:0; transform:rotate(-90deg); pointer-events:none; }   /* drawn round each icon as it lights: a shape, so the turn is seen without its colour too */
 /* seeing the circle plays it (product.js adds .play; .wait before it is on the screen: dim, and lit by itself after 30 s if nothing comes): the icons and their names light up one after another, clockwise; then the halo comes in behind
    all five at once, the circle brightens and the small dino chews once.
    At rest everything is lit with its halo; dim exists only inside these running animations. */
@@ -157,17 +158,17 @@ body[data-page="product"] main { overflow-x:clip; }     /* a waiting card stands
   .four { grid-template-columns:1fr 1fr; }
   .pgr.js .feat:not(.fin) { display:flex; flex-direction:column; align-items:stretch; gap:14px; }
   .feat.fin { --r:236px; --ic:44px; }
-  .ring li:nth-child(2) span, .ring li:nth-child(5) span { top:auto; bottom:calc(100% + 1px); left:-100px; right:-100px; margin:0 auto; }   /* above the icon: no room beside it */
+  .ring li:nth-child(2) span, .ring li:nth-child(5) span { top:auto; bottom:calc(100% + var(--gap)); left:-100px; right:-100px; margin:0 auto; }   /* above the icon: no room beside it */
   .pgr.js .fimg { flex:1 1 auto; } .pgr.js .fimg .pic { --pmin:160px; }
 }
 @media (max-width:720px) {
   .pgr.js { grid-template-columns:44px minmax(0,1fr) 44px; grid-template-areas:"rows rows rows" "p cnt n" "dots dots dots"; gap:10px 6px; }
   .pgb { display:contents; } .pgd { grid-area:dots; justify-content:center; gap:4px; } .pgc { grid-area:cnt; font-size:18px; }
   .pga { width:44px; height:44px; } .pgd button { width:32px; height:32px; font-size:13px; } .pgd button[aria-current] { width:36px; height:36px; font-size:15px; }
-  .feat.fin { --r:min(39.4vw, 170px); --ic:38px; --t:calc(var(--ic) / 2 + 20px); --up:0px; --py:calc(var(--r) + 40px); --halo:min(4.6vw, 19px); --lit:.72; padding:14px 4px; }
-  .ring { height:calc(var(--r) * 2 + var(--t) + 88px); }   /* the plan line stands under the circle, big enough to read */
+  .feat.fin { --r:min(39.4vw, 170px); --ic:38px; --t:calc(var(--ic) / 2 + 27px); --up:0px; --py:calc(var(--r) + 46px); --halo:min(4.6vw, 19px); --lit:.72; padding:14px 4px; }
+  .ring { height:calc(var(--r) * 2 + var(--t) + 92px); }   /* the plan line stands under the circle, big enough to read */
   .ring li { font-size:13px; } .ring li span { padding:0 3px; line-height:1.25; }
-  .ring li:nth-child(5) span { white-space:normal; width:54px; padding:0; } .ring li::before { inset:-6px; }
+  .ring li:nth-child(5) span { white-space:normal; width:54px; padding:0; } .ring li::before { inset:-10px; }
   .fin h3 { font-size:min(4.1vw, 18px); line-height:22px; } .fin .big { font-size:min(7.7vw, 33px); line-height:36px; } .eater { margin-bottom:2px; }
   .fin .btn { margin-top:12px; } .fin .small { font-size:min(4vw, 16px); line-height:1.45; }
 }
