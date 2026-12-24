@@ -5,29 +5,30 @@ WEBVTT
 ステップ1 · ディノを1回押すと、小さいチャット画面が開きます。
 
 2
-00:00:07.600 --> 00:00:12.400 line:92% position:50% align:center
+00:00:07.600 --> 00:00:12.780 line:92% position:50% align:center
 ステップ2 · メッセージを書いて[보내기]（送る）を押すと、ディノが答えます。
 
 3
-00:00:12.400 --> 00:00:18.900 line:92% position:50% align:center
+00:00:12.780 --> 00:00:19.280 line:92% position:50% align:center
 ステップ3 · 角をドラッグすると、画面いっぱいまで大きくなります。
 
 4
-00:00:20.500 --> 00:00:28.000 line:92% position:50% align:center
+00:00:20.880 --> 00:00:28.380 line:92% position:50% align:center
 ステップ4 · Macは⌥Space、WindowsはCtrl+Shift+Spaceを押します。
 
 5
-00:00:28.000 --> 00:00:34.500 line:92% position:50% align:center
+00:00:28.380 --> 00:00:34.880 line:92% position:50% align:center
 ステップ5 · 両はしをドラッグすると、チャットバーの幅が変わります。
 
 6
-00:00:34.500 --> 00:00:41.000 line:92% position:50% align:center
+00:00:34.880 --> 00:00:41.380 line:92% position:50% align:center
 ステップ6 · 会話画面も、左右のはしをドラッグして幅を変えます。
 
 7
-00:00:42.600 --> 00:00:47.400 line:92% position:50% align:center
+00:00:42.980 --> 00:00:47.780 line:92% position:50% align:center
 ステップ7 · 答えの下の[복사]（コピー）を押すと、コピーできます。
 
 8
-00:00:47.400 --> 00:00:52.700 line:92% position:50% align:center
+00:00:47.780 --> 00:00:53.080 line:92% position:50% align:center
 ステップ8 · 右クリックして、選んだメッセージだけを消せます。
+
