@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.800 line:92% position:50% align:center
+Step 1 · Right-click the dino and connect a session under CLI.
+
+2
+00:00:05.800 --> 00:00:11.100 line:92% position:50% align:center
+Step 2 · Type @ and choose the CLI to send your message to.
+
+3
+00:00:11.100 --> 00:00:16.400 line:92% position:50% align:center
+Step 3 · Send your message, and that CLI’s reply comes back.
+
+4
+00:00:16.400 --> 00:00:22.900 line:92% position:50% align:center
+Step 4 · Type / and choose what to do.
+
+5
+00:00:22.900 --> 00:00:28.200 line:92% position:50% align:center
+Step 5 · Send /usage to see your Claude usage right away.
+
+6
+00:00:28.200 --> 00:00:33.500 line:92% position:50% align:center
+Step 6 · Send /model and choose which Claude the dino uses.
