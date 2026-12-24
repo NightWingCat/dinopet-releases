@@ -26,12 +26,12 @@
     play();
     cnt.lastChild.textContent = n + '장 중 ' + (i + 1) + '장: ' + name(pages[i]);
   }
-  // the last page lights its icons up once each time it is opened. At rest (no .play) everything is lit, so whatever stops the motion — its end,
+  // the last page lights its icons up once each time it is opened. At rest (no .play) everything is lit with its halo, so whatever stops the motion — its end,
   // leaving the page or the tab, a stalled start — only ever takes .play away
-  var fin = box.querySelector('.fin'), dino = fin && fin.querySelector('.eater span'), late = 0;
+  var fin = box.querySelector('.fin'), late = 0;
   function rest() { clearTimeout(late); if (fin) fin.classList.remove('play'); }
-  function play() { rest(); if (fin && pages[at] === fin && !document.hidden) { fin.classList.add('play'); late = setTimeout(rest, 4000); } }
-  if (dino) dino.addEventListener('animationend', rest);
+  function play() { rest(); if (fin && pages[at] === fin && !document.hidden) { fin.classList.add('play'); late = setTimeout(rest, 4500); } }
+  if (fin) fin.addEventListener('animationend', function (e) { if (e.animationName === 'pghalo') rest(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) rest(); });
   window.addEventListener('pagehide', rest);
   // a page the visitor chose is kept in the address (reload and a copied link open the same one; no extra Back presses)
