@@ -37,16 +37,16 @@ var OS = {
 };
 function ic(n, c) { return '<svg class="ic' + (c ? ' ' + c : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + P[n] + '</svg>'; }
 var B = document.body, root = B.dataset.root || '', cur = B.dataset.page, q = new URLSearchParams(location.search);
-// 언어 (user 12/24 · 12/25): 한국어 · English · 日本語. Every page but the terms and the privacy policy is there in all three (rel/en, rel/ja: the same paths)
+// 언어 (user 12/24 · 12/25): 한국어 · English · 日本語. Every page is there in all three (rel/en, rel/ja: the same paths)
 var LANG = document.documentElement.lang, EN = LANG === 'en', JA = LANG === 'ja', L = function (ko, en, ja) { return JA ? ja : EN ? en : ko; };
-var guide_ = /\/guide\/[^\/]*$/.test(location.pathname), here_ = (guide_ ? 'guide/' : '') + (location.pathname.split('/').pop() || 'index.html'), only = /^(terms|privacy)\.html$/.test(here_);
+var guide_ = /\/guide\/[^\/]*$/.test(location.pathname), here_ = (guide_ ? 'guide/' : '') + (location.pathname.split('/').pop() || 'index.html');
 var home = LANG === 'ko' ? root : guide_ ? '../' : '';
 var REL = 'https://github.com/NightWingCat/dinopet-releases';
 // The Product tab: [Download] [Product] [시작 가이드] [언어 ▾]
 var PRODUCT = 'product.html';
 function lopt(code, name, on, href) { return on ? '<a class="lopt on" role="menuitemradio" aria-checked="true" lang="' + code + '" href="' + href + '" data-lang="' + code + '"><span>' + name + '</span><span class="r">' + ic('check') + L('사용 중', 'On', '使用中') + '</span></a>'
   : '<a class="lopt" role="menuitemradio" aria-checked="false" lang="' + code + '" href="' + href + '" data-lang="' + code + '"><span>' + name + '</span></a>'; }
-var langs = [['ko', '한국어', ''], ['en', 'English', 'en/'], ['ja', '日本語', 'ja/']].map(function (l) { return lopt(l[0], l[1], LANG === l[0], LANG === l[0] ? '#' : root + l[2] + (only ? 'index.html' : here_)); }).join('');
+var langs = [['ko', '한국어', ''], ['en', 'English', 'en/'], ['ja', '日本語', 'ja/']].map(function (l) { return lopt(l[0], l[1], LANG === l[0], LANG === l[0] ? '#' : root + l[2] + here_); }).join('');
 document.addEventListener('click', function (e) { var a = e.target.closest('[data-lang]'); if (!a) return; try { localStorage.setItem('lang', a.dataset.lang); } catch (x) {} if (a.getAttribute('href') === '#') { e.preventDefault(); set('lang-open', false); } });
 function sw(c) { return '<a class="sw' + (c || '') + '" href="' + home + 'dinoworld.html" role="switch" aria-checked="false" aria-label="' + L('DinoPet을 보고 있어요. 누르면 DinoWorld로 가요', 'You are on DinoPet. Press to go to DinoWorld', 'DinoPetを見ています。押すとDinoWorldへ行きます') + '"><span>DinoPet</span><span>DinoWorld</span><i><img class="px" src="' + root + 'dino.png" alt=""><img class="d3" src="' + root + 'dinoworld/dino-face.webp" alt=""></i></a>'; }
 function here(k) { return cur === k ? '<span class="r">' + L('지금 여기', 'You are here', '今ここ') + '</span>' : ''; }
@@ -63,7 +63,7 @@ document.getElementById('top').innerHTML =
  '<a class="srow" href="' + home + 'dinoworld.html"><img src="' + root + 'dinoworld/dino-face.webp" alt="" width="18" height="22">DinoWorld<span class="r">' + L('2027년 말 공개 예정', 'Late 2027', '2027年末 公開予定') + '</span></a><hr>' +
  '<a class="srow lg" role="button" tabindex="0" aria-expanded="false">' + ic('globe') + L('언어', 'Language', '言語') + '<span class="r">' + L('한국어', 'English', '日本語') + ic('down', 'chev') + '</span></a><div class="sub-lang">' + langs + '</div></div></nav>' + (cur === 'dl' ? '<div class="swrow">' + sw() + '</div>' : '') + '<div class="scrim"></div>';
 document.getElementById('foot').innerHTML = '<footer><div class="wrap in"><span>© 2026 NightWingCat. All rights reserved. · ' + L('글꼴', 'Font', 'フォント') + ': <a href="' + root + 'Pretendard-OFL.txt">Pretendard (OFL)</a> · ' + L('가이드 영상 목소리', 'Guide video voice', 'ガイド動画の声') + ': <a href="' + root + 'guide/video/CREDITS.txt">Supertonic 3 (' + L('AI 목소리', 'AI voice', 'AIの声') + ', OpenRAIL-M)</a> · ' + L('음악', 'Music', '音楽') + ': <a href="https://opengameart.org/content/peaceful-theme" target="_blank" rel="noopener">peaceful theme, pebonius (CC0)</a></span>' +
- '<span class="links"><a href="' + root + 'terms.html">' + L('이용 약관', 'Terms (Korean)', '利用規約（韓国語）') + '</a><a href="' + root + 'privacy.html">' + L('개인정보 처리방침', 'Privacy policy (Korean)', 'プライバシーポリシー（韓国語）') + '</a>' +
+ '<span class="links"><a href="' + home + 'terms.html">' + L('이용 약관', 'Terms', '利用規約') + '</a><a href="' + home + 'privacy.html">' + L('개인정보 처리방침', 'Privacy policy', 'プライバシーポリシー') + '</a>' +
  '<a href="mailto:dinopet-support@googlegroups.com">' + L('문의', 'Contact', 'お問い合わせ') + '</a></span></div></footer>';
 document.querySelectorAll('[data-ic]').forEach(function (e) { e.outerHTML = ic(e.dataset.ic, e.className); });
 document.querySelectorAll('[data-os]').forEach(function (e) { e.outerHTML = '<svg class="os" viewBox="0 0 24 24" aria-hidden="true">' + OS[e.dataset.os] + '</svg>'; });
