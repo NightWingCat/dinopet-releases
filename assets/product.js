@@ -26,11 +26,14 @@
     play();
     cnt.lastChild.textContent = n + '장 중 ' + (i + 1) + '장: ' + name(pages[i]);
   }
-  // the last page plays once each time it is opened; leaving the page or the tab puts it back to rest at once
-  var fin = box.querySelector('.fin'), last = fin && fin.querySelector('.ring li:last-child svg');
-  function play() { if (fin) fin.classList.toggle('play', pages[at] === fin && !document.hidden); }
-  if (last) last.addEventListener('animationend', function (e) { if (e.animationName === 'pgback') fin.classList.remove('play'); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden && fin) fin.classList.remove('play'); });
+  // the last page lights its icons up once each time it is opened. At rest (no .play) everything is lit, so whatever stops the motion — its end,
+  // leaving the page or the tab, a stalled start — only ever takes .play away
+  var fin = box.querySelector('.fin'), dino = fin && fin.querySelector('.eater span'), late = 0;
+  function rest() { clearTimeout(late); if (fin) fin.classList.remove('play'); }
+  function play() { rest(); if (fin && pages[at] === fin && !document.hidden) { fin.classList.add('play'); late = setTimeout(rest, 4000); } }
+  if (dino) dino.addEventListener('animationend', rest);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) rest(); });
+  window.addEventListener('pagehide', rest);
   // a page the visitor chose is kept in the address (reload and a copied link open the same one; no extra Back presses)
   function pick(i) { go(i); if (window.history && history.replaceState) history.replaceState(history.state, '', '#p' + (at + 1)); }
   prev.onclick = function () { pick(at - 1); }; next.onclick = function () { pick(at + 1); };
