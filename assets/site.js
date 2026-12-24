@@ -42,9 +42,10 @@ var REL = 'https://github.com/NightWingCat/dinopet-releases';
 var PRODUCT = 'product.html';
 var langs = '<div class="lopt on" role="menuitemradio" aria-checked="true"><span>한국어</span><span class="r">' + ic('check') + '사용 중</span></div>' +
             '<div class="lopt off" role="menuitemradio" aria-checked="false" aria-disabled="true"><span>English</span><span class="r">Coming soon</span></div>';
+function sw(c) { return '<a class="sw' + (c || '') + '" href="' + root + 'dinoworld.html" role="switch" aria-checked="false" aria-label="DinoPet을 보고 있어요. 누르면 DinoWorld로 가요"><span>DinoPet</span><span>DinoWorld</span><i><img class="px" src="' + root + 'dino.png" alt=""><img class="d3" src="' + root + 'dinoworld/dino-face.webp" alt=""></i></a>'; }
 function here(k) { return cur === k ? '<span class="r">지금 여기</span>' : ''; }
 document.getElementById('top').innerHTML =
- '<nav class="top" aria-label="메뉴"><div class="wrap in"><a class="brand" href="' + root + 'index.html"><img src="' + root + 'dino.png" alt="">DinoPet</a>' +
+ '<nav class="top" aria-label="메뉴"><div class="wrap in"><a class="brand" href="' + root + 'index.html"><img src="' + root + 'dino.png" alt="">DinoPet</a>' + sw() +
  '<div class="menu"><a href="' + root + 'index.html"' + (cur === 'dl' ? ' class="cur" aria-current="page"' : '') + '>' + ic('download') + 'Download</a>' +
  (PRODUCT ? '<a href="' + root + PRODUCT + '"' + (cur === 'product' ? ' class="cur" aria-current="page"' : '') + '>' + ic('monitor') + 'Product</a>' : '') +
  '<a href="' + root + 'guides.html"' + (cur === 'guide' ? ' class="cur" aria-current="page"' : '') + '>' + ic('book') + '시작 가이드</a>' +
@@ -52,8 +53,9 @@ document.getElementById('top').innerHTML =
  '<button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false">' + ic('menu', 'm') + ic('x', 'x') + '</button></div>' +
  '<div class="sheet"><a class="srow' + (cur === 'dl' ? ' cur' : '') + '" href="' + root + 'index.html">' + ic('download') + 'Download' + here('dl') + '</a>' +
  (PRODUCT ? '<a class="srow' + (cur === 'product' ? ' cur' : '') + '" href="' + root + PRODUCT + '">' + ic('monitor') + 'Product' + here('product') + '</a>' : '') +
- '<a class="srow' + (cur === 'guide' ? ' cur' : '') + '" href="' + root + 'guides.html">' + ic('book') + '시작 가이드' + here('guide') + '</a><hr>' +
- '<a class="srow lg" role="button" tabindex="0" aria-expanded="false">' + ic('globe') + '언어<span class="r">한국어' + ic('down', 'chev') + '</span></a><div class="sub-lang">' + langs + '</div></div></nav><div class="scrim"></div>';
+ '<a class="srow' + (cur === 'guide' ? ' cur' : '') + '" href="' + root + 'guides.html">' + ic('book') + '시작 가이드' + here('guide') + '</a>' +
+ '<a class="srow" href="' + root + 'dinoworld.html"><img src="' + root + 'dinoworld/dino-face.webp" alt="" width="18" height="22">DinoWorld<span class="r">2027년 말 공개 예정</span></a><hr>' +
+ '<a class="srow lg" role="button" tabindex="0" aria-expanded="false">' + ic('globe') + '언어<span class="r">한국어' + ic('down', 'chev') + '</span></a><div class="sub-lang">' + langs + '</div></div></nav>' + (cur === 'dl' ? '<div class="swrow">' + sw() + '</div>' : '') + '<div class="scrim"></div>';
 document.getElementById('foot').innerHTML = '<footer><div class="wrap in"><span>© 2026 NightWingCat. All rights reserved. · 글꼴: <a href="' + root + 'Pretendard-OFL.txt">Pretendard (OFL)</a> · 가이드 영상 목소리: <a href="' + root + 'guide/video/CREDITS.txt">Supertonic 3 (AI 목소리, OpenRAIL-M)</a> · 음악: <a href="https://opengameart.org/content/peaceful-theme" target="_blank" rel="noopener">peaceful theme, pebonius (CC0)</a></span>' +
  '<span class="links"><a href="' + root + 'terms.html">이용 약관</a><a href="' + root + 'privacy.html">개인정보 처리방침</a>' +
  '<a href="mailto:dinopet-support@googlegroups.com">문의</a></span></div></footer>';
