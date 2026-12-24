@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#313338">
+<title>CLI에게 말 · / 명령 · DinoPet 시작 가이드</title>
+<meta name="description" content="@로 터미널의 Claude에게 말을 보내고, /로 명령을 써요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CLI에게 말 · / 명령 · DinoPet 시작 가이드">
+<meta property="og:description" content="@로 터미널의 Claude에게 말을 보내고, /로 명령을 써요.">
+<meta property="og:image" content="https://nightwingcat.github.io/dinopet-releases/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../dino.png">
+<link rel="stylesheet" href="../assets/site.css?v=a6765907">
+</head>
+<body data-page="guide" data-root="../"><div id="top"></div>
+<main><div class="wrap gwrap"><div class="gshell">
+  <nav class="gtree" aria-label="가이드 목록">
+    <button class="gtog" type="button" hidden aria-expanded="false" aria-controls="gtl"><i data-ic="book"></i><span>가이드 목록</span><b>@CLI · / 명령</b><i data-ic="down" class="chev"></i></button>
+    <div class="gtl" id="gtl">
+      <details open><summary><i data-ic="user"></i><span>계정</span><i data-ic="down" class="chev"></i></summary><ul><li><a href="nologin.html"><i data-ic="lock"></i><span>로그인 없이 쓰기</span></a></li><li><a href="account.html"><i data-ic="google"></i><span>구글 계정 연결</span></a></li></ul></details>
+      <details open><summary><i data-ic="talk"></i><span>채팅</span><i data-ic="down" class="chev"></i></summary><ul><li><a href="chat.html"><i data-ic="pen"></i><span>채팅창 쓰기</span></a></li><li><a href="chat-oneclick.html"><i data-ic="send"></i><span>원클릭</span></a></li><li><a href="chat-files.html"><i data-ic="doc"></i><span>파일·사진·음성</span></a></li><li><a href="chat-cli.html" class="cur" aria-current="page"><i data-ic="term"></i><span>@CLI · / 명령</span></a></li></ul></details>
+      <details open><summary><i data-ic="monitor"></i><span>PC</span><i data-ic="down" class="chev"></i></summary><ul><li><a href="ai.html"><i data-ic="plug"></i><span>AI 연결</span></a></li><li><a href="pilot.html"><i data-ic="send"></i><span>파일럿</span></a></li><li><a href="dinotalk.html"><i data-ic="talk"></i><span>디노톡</span></a></li><li><a href="cli.html"><i data-ic="term"></i><span>CLI</span></a></li></ul></details>
+      <details open><summary><i data-ic="phone"></i><span>디노폰</span><i data-ic="down" class="chev"></i></summary><ul><li><a href="remote.html"><i data-ic="qr"></i><span>설치와 연결</span></a></li><li><a href="phone.html"><i data-ic="phone"></i><span>폰 사용법</span></a></li></ul></details>
+      <details open><summary><i data-ic="watch"></i><span>디노워치</span><i data-ic="down" class="chev"></i></summary><ul><li><a href="watch.html"><i data-ic="watch"></i><span>워치</span></a></li></ul></details>
+    </div>
+  </nav>
+  <div class="gmain">
+  <div class="crumb"><span>시작 가이드</span><i data-ic="right"></i><span>채팅</span><i data-ic="right"></i><b>CLI에게 말 · / 명령</b></div>
+  <div class="ghead"><span class="tile"><i data-ic="term"></i></span><div><h1>CLI에게 말 · / 명령</h1><p>@로 터미널의 Claude에게 말을 보내고, /로 명령을 써요.</p></div></div>
+  <div class="player">
+    <video controls playsinline preload="metadata" poster="video/chat-cli.png" aria-label="CLI에게 말 · / 명령 따라 하기 영상 (0:33, 한국어 목소리와 자막)">
+      <source src="video/chat-cli.mp4" type="video/mp4">
+      <track kind="subtitles" srclang="ko" label="한국어" src="video/chat-cli.ko.vtt" default>
+    </video>
+    <div class="strip"><button class="st now" type="button" data-t="0" aria-label="1단계 CLI 연결하기 부분 보기"><span class="c">1</span><span><span class="nm">CLI 연결</span><span class="w">지금</span></span></button><button class="st" type="button" data-t="5.8" aria-label="2단계 @로 고르기 부분 보기"><span class="c">2</span><span><span class="nm">@ 치기</span><span class="w">다음</span></span></button><button class="st" type="button" data-t="11.1" aria-label="3단계 보내고 답 받기 부분 보기"><span class="c">3</span><span><span class="nm">답 받기</span><span class="w">다음</span></span></button><button class="st" type="button" data-t="16.4" aria-label="4단계 / 명령 고르기 부분 보기"><span class="c">4</span><span><span class="nm">/ 명령</span><span class="w">다음</span></span></button><button class="st" type="button" data-t="22.9" aria-label="5단계 /usage로 사용량 보기 부분 보기"><span class="c">5</span><span><span class="nm">/usage</span><span class="w">다음</span></span></button><button class="st" type="button" data-t="28.2" aria-label="6단계 /model로 Claude 고르기 부분 보기"><span class="c">6</span><span><span class="nm">/model</span><span class="w">다음</span></span></button></div>
+  </div>
+  <p class="pnote"><i data-ic="help"></i>소리가 나는 영상이에요. 목소리는 AI가 만들었어요. 자막은 영상의 자막(CC) 버튼으로 켜고 꺼요. 위 번호를 누르면 그 단계로 가요.</p>
+  <h2 class="sec" id="steps">단계별로 따라 하기<small>노란 표시가 누를 곳이에요.</small></h2>
+  <div class="stp" tabindex="0" role="group" aria-label="단계별로 따라 하기: 한 번에 한 단계씩">
+  <ol class="rows">
+    <li class="card row" id="s1"><div class="rt"><span class="rn" aria-hidden="true">1</span><div><h3><span class="sr">1단계 </span>CLI 연결하기</h3><p>디노를 오른쪽 클릭하고 <b>CLI</b>에서 [보이는 세션 모두 연결]을 눌러요. 처음에는 [연결 도우미 설치…]를 먼저 눌러요.</p></div></div><figure class="rp"><img src="img/chat-cli-1r.png" width="743" height="418" alt="1단계 화면: CLI 연결하기"></figure></li>
+    <li class="card row" id="s2"><div class="rt"><span class="rn" aria-hidden="true">2</span><div><h3><span class="sr">2단계 </span>@로 고르기</h3><p>입력 칸 맨 앞에 <b>@</b>를 치면 연결된 CLI가 나와요. <b>↑↓</b>로 고르고 <b>Enter</b>를 눌러요.</p></div></div><figure class="rp"><img src="img/chat-cli-2r.png" width="800" height="450" alt="2단계 화면: @로 고르기"></figure></li>
+    <li class="card row" id="s3"><div class="rt"><span class="rn" aria-hidden="true">3</span><div><h3><span class="sr">3단계 </span>보내고 답 받기</h3><p>이름 뒤에 할 말을 적고 Enter를 눌러요. 그 CLI의 답이 <b>↪ @이름</b>으로 돌아와요.</p></div></div><figure class="rp"><img src="img/chat-cli-3r.png" width="1080" height="607" alt="3단계 화면: 보내고 답 받기"></figure></li>
+    <li class="card row" id="s4"><div class="rt"><span class="rn" aria-hidden="true">4</span><div><h3><span class="sr">4단계 </span>/ 명령 고르기</h3><p>입력 칸 맨 앞에 <b>/</b>를 치면 할 수 있는 일이 나와요. <b>↑↓</b>로 고르고 <b>Enter</b>를 눌러요.</p></div></div><figure class="rp"><img src="img/chat-cli-4r.png" width="1493" height="840" alt="4단계 화면: / 명령 고르기"></figure></li>
+    <li class="card row" id="s5"><div class="rt"><span class="rn" aria-hidden="true">5</span><div><h3><span class="sr">5단계 </span>/usage로 사용량 보기</h3><p><b>/usage</b>를 보내면 Claude를 얼마나 썼는지 바로 보여요. AI를 부르지 않아서 사용량이 들지 않아요.</p></div></div><figure class="rp"><img src="img/chat-cli-5r.png" width="1080" height="607" alt="5단계 화면: /usage로 사용량 보기"></figure></li>
+    <li class="card row" id="s6"><div class="rt"><span class="rn" aria-hidden="true">6</span><div><h3><span class="sr">6단계 </span>/model로 Claude 고르기</h3><p><b>/model</b>을 보내면 디노가 쓰는 Claude를 고르는 카드가 나와요. 어른 모드에서만 돼요.</p></div></div><figure class="rp"><img src="img/chat-cli-6r.png" width="999" height="562" alt="6단계 화면: /model로 Claude 고르기"></figure></li>
+  </ol>
+  </div>
+  <section class="know"><h2><i data-ic="help"></i>알아 두기</h2><ul><li>CLI는 터미널에서 글로 시키는 프로그램이에요. 여기서는 Claude Code를 말해요.</li><li>그 CLI가 일하는 중이면, 하던 일이 멈춘 뒤에 이어서 전해요.</li><li>목록에서 <b>🔕</b>를 누르면 그 CLI의 알림만 꺼져요. 다시 누르면 켜져요.</li><li>/ 명령과 사용량 보기는 작은 채팅창에서도 똑같이 돼요. <b>/model sonnet</b>처럼 이름까지 쓰면 바로 바뀌어요.</li></ul></section>
+  <section class="stuck"><h2><i data-ic="help"></i>막힐 때</h2>
+    <div class="qa">
+      <div><b>‘연결된 CLI가 없어요’라고 나와요</b>터미널에서 Claude를 먼저 켜고, 디노 우클릭 → CLI에서 연결해요.</div>
+      <div><b>이름을 잘못 골랐어요</b>이름 바로 뒤에서 Backspace를 누르면 이름이 통째로 지워져요.</div>
+    </div>
+    <p class="ft">그래도 안 되면 <a href="https://github.com/NightWingCat/dinopet-releases/discussions/new?category=general" target="_blank" rel="noopener">불편 접수</a>에 남겨 주세요.</p>
+  </section>
+  <div class="pn"><a class="card" href="chat-files.html"><i data-ic="left"></i><span><small>이전</small><b>파일·사진·음성 보내기</b></span></a><a class="card nx" href="ai.html"><span><small>다음</small><b>AI 연결</b></span><i data-ic="right"></i></a></div>
+  </div>
+</div>
+</div></main><noscript><nav class="nojs" aria-label="메뉴"><a href="../index.html">Download</a> · <a href="../product.html">Product</a> · <a href="../guides.html">시작 가이드</a> · <a href="../terms.html">이용 약관</a> · <a href="../privacy.html">개인정보 처리방침</a> · <a href="mailto:dinopet-support@googlegroups.com">문의</a></nav></noscript><div id="foot"></div><script src="../assets/site.js?v=a66091fa"></script></body></html>

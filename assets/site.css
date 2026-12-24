@@ -312,3 +312,22 @@ h3.sec.part { margin:22px 0 10px; font-size:19px; }
   .sta { width:44px; height:44px; } .stb { gap:6px 10px; } .dots { gap:4px; } .dot { width:26px; height:26px; font-size:12.5px; } .dot[aria-current] { width:32px; height:32px; font-size:15px; }
   .rp { aspect-ratio:var(--pb, 16 / 9); }
 }
+
+/* tablets and narrow windows (the tree is still beside the guide): the step picture under the words, and room for the video's step names */
+@media (min-width:721px) and (max-width:1000px) {
+  .dl { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .strip:not(.many) { flex-wrap:wrap; gap:10px 12px; } .strip:not(.many) .st, .strip:not(.many) .st:last-child { flex:0 1 auto; } .strip:not(.many) .st::after { display:none; }
+  .strip.many { grid-template-columns:repeat(4, 1fr); } .st .nm { line-height:1.2; }
+  .stp.js .row { grid-template-columns:1fr; gap:14px; padding:18px 20px; align-content:start; } .stp.js .rt { min-height:var(--rth, 0); }
+  .rp { aspect-ratio:var(--pb, 16 / 9); } .rp:not(.nat) img { object-fit:contain; }
+  .qa { grid-template-columns:1fr; }
+}
+/* phones: a wide PC picture in a tall box is shown whole (its button was cut off); waiting steps never widen the page */
+@media (max-width:720px) { .rp:not(.nat) img { object-fit:contain; } }
+.stp.js .rows { overflow-x:clip; }
+/* without scripts: plain links instead of the top bar, no empty icon boxes */
+.nojs { background:var(--base); border-top:1px solid var(--edge); padding:16px 24px; color:var(--sub); font-size:14px; line-height:2; text-align:center; } .nojs a { text-decoration:underline; }
+.tile:has(> i) { display:none; }
+/* 계정 guides: what works / what does not, side by side before the video */
+.facts { margin-bottom:20px; } .facts .qa { grid-template-columns:1fr 1fr; } .facts .qa b { margin-bottom:8px; } .facts .qa ul { font-size:14px; padding-left:18px; }
+@media (max-width:760px) { .facts .qa { grid-template-columns:1fr; } }
