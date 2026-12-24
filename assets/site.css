@@ -350,3 +350,12 @@ h3.sec.part { margin:22px 0 10px; font-size:19px; }
 /* 언어: what can be chosen is a link */
 a.lopt { color:var(--text); text-decoration:none; } a.lopt:hover { background:var(--raised); } a.lopt:focus-visible { outline:2px solid #fff; outline-offset:-2px; } .lopt.off { color:#9A9FA8; } .lopt.off .r { color:#A6ABB3; border-color:#7C8189; }
 :lang(en) { word-break:normal; } html:lang(en) .dc .osn { margin-right:.3em; }
+/* 日本語: its own letters (the Korean font has only some of them), lines change between phrases where the browser can */
+html:lang(ja) body, html:lang(ja) button { font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic',Meiryo,'Noto Sans JP',sans-serif; }
+:lang(ja) { word-break:auto-phrase; line-break:strict; overflow-wrap:break-word; } :lang(ja) ul.items[lang=ko], :lang(ko) { word-break:keep-all; }
+/* the other languages' names are longer */
+:is(:lang(en),:lang(ja)) .gtree li a { white-space:normal; height:auto; min-height:40px; padding-top:6px; padding-bottom:6px; font-size:14px; line-height:1.3; }
+:is(:lang(en),:lang(ja)) .crumb { flex-wrap:wrap; } :is(:lang(en),:lang(ja)) .crumb > * { flex:none; max-width:100%; }
+@media (min-width:721px) { :is(:lang(en),:lang(ja)) .strip.many .st { align-items:flex-start; } } html:lang(ja) .dc .osn { display:none; } .dc .btn { white-space:nowrap; }
+/* no lone last word */
+:is(:lang(en),:lang(ja)) :is(h1,h2,h3,h4,.eyebrow,.lead,.ghead p,.hero p,.tip,.card b,.gtree span,.btn) { text-wrap:balance; } :is(:lang(en),:lang(ja)) :is(p,li,.pnote,.qa div) { text-wrap:pretty; }

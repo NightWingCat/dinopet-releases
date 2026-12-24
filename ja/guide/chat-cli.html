@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#313338">
+<title>CLIに話す · / コマンド · DinoPet スタートガイド</title>
+<meta name="description" content="@でターミナルのClaudeにメッセージを送り、/でコマンドを使います。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CLIに話す · / コマンド · DinoPet スタートガイド">
+<meta property="og:description" content="@でターミナルのClaudeにメッセージを送り、/でコマンドを使います。">
+<meta property="og:image" content="https://nightwingcat.github.io/dinopet-releases/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../dino.png">
+<link rel="stylesheet" href="../../assets/site.css?v=f7aae7ee">
+</head>
+<body data-page="guide" data-root="../../"><div id="top"></div>
+<main><div class="wrap gwrap"><div class="gshell">
+  <nav class="gtree" aria-label="ガイド一覧">
+    <button class="gtog" type="button" hidden aria-expanded="false" aria-controls="gtl"><i data-ic="book"></i><span>ガイド一覧</span><b>@CLI · / コマンド</b><i data-ic="down" class="chev"></i></button>
+    <div class="gtl" id="gtl">
+      <details open><summary><i data-ic="user"></i><span>アカウント</span><i data-ic="down" class="chev"></i></summary><ul><li><a href="nologin.html"><i data-ic="lock"></i><span>ログインなしで使う</span></a></li><li><a href="account.html"><i data-ic="google"></i><span>Googleアカウントの接続</span></a></li></ul></details>
+      <details open><summary><i data-ic="talk"></i><span>チャット</span><i data-ic="down" class="chev"></i></summary><ul><li><a href="chat.html"><i data-ic="pen"></i><span>チャット画面を使う</span></a></li><li><a href="chat-oneclick.html"><i data-ic="send"></i><span>ワンクリック</span></a></li><li><a href="chat-files.html"><i data-ic="doc"></i><span>ファイル・写真・音声</span></a></li><li><a href="chat-cli.html" class="cur" aria-current="page"><i data-ic="term"></i><span>@CLI · / コマンド</span></a></li></ul></details>
+      <details open><summary><i data-ic="monitor"></i><span>PC</span><i data-ic="down" class="chev"></i></summary><ul><li><a href="ai.html"><i data-ic="plug"></i><span>AI接続</span></a></li><li><a href="pilot.html"><i data-ic="send"></i><span>パイロット</span></a></li><li><a href="dinotalk.html"><i data-ic="talk"></i><span>ディノトーク</span></a></li><li><a href="cli.html"><i data-ic="term"></i><span>CLI</span></a></li></ul></details>
+      <details open><summary><i data-ic="phone"></i><span>DinoPhone</span><i data-ic="down" class="chev"></i></summary><ul><li><a href="remote.html"><i data-ic="qr"></i><span>インストールと接続</span></a></li><li><a href="phone.html"><i data-ic="phone"></i><span>スマホの使い方</span></a></li></ul></details>
+      <details open><summary><i data-ic="watch"></i><span>DinoWatch</span><i data-ic="down" class="chev"></i></summary><ul><li><a href="watch.html"><i data-ic="watch"></i><span>ウォッチ</span></a></li></ul></details>
+    </div>
+  </nav>
+  <div class="gmain">
+  <div class="crumb"><span>スタートガイド</span><i data-ic="right"></i><span>チャット</span><i data-ic="right"></i><b>CLIに話す · / コマンド</b></div>
+  <div class="ghead"><span class="tile"><i data-ic="term"></i></span><div><h1>CLIに話す · / コマンド</h1><p>@でターミナルのClaudeにメッセージを送り、/でコマンドを使います。</p></div></div>
+  <div class="player">
+    <video controls playsinline preload="metadata" poster="../../guide/video/chat-cli.png" aria-label="CLIに話す · / コマンドの使い方動画（0:33、韓国語の音声、日本語の字幕）">
+      <source src="../../guide/video/chat-cli.mp4" type="video/mp4">
+      <track kind="subtitles" srclang="ja" label="日本語" src="../../guide/video/chat-cli.ja.vtt" default>
+    </video>
+    <div class="strip many" style="--cols:3"><button class="st now" type="button" data-t="0" aria-label="ステップ1「CLIを接続する」へ"><span class="c">1</span><span><span class="nm">CLI接続</span><span class="w">いま</span></span></button><button class="st" type="button" data-t="5.8" aria-label="ステップ2「@で選ぶ」へ"><span class="c">2</span><span><span class="nm">@を入力</span><span class="w">次</span></span></button><button class="st" type="button" data-t="11.1" aria-label="ステップ3「送って答えをもらう」へ"><span class="c">3</span><span><span class="nm">答えをもらう</span><span class="w">次</span></span></button><button class="st" type="button" data-t="16.4" aria-label="ステップ4「/ コマンドを選ぶ」へ"><span class="c">4</span><span><span class="nm">/ コマンド</span><span class="w">次</span></span></button><button class="st" type="button" data-t="22.9" aria-label="ステップ5「/usageで使用量を見る」へ"><span class="c">5</span><span><span class="nm">/usage</span><span class="w">次</span></span></button><button class="st" type="button" data-t="28.2" aria-label="ステップ6「/modelでClaudeを選ぶ」へ"><span class="c">6</span><span><span class="nm">/model</span><span class="w">次</span></span></button></div>
+  </div>
+  <p class="pnote"><i data-ic="help"></i>音が出る動画です。声はAIが作りました。字幕は動画の字幕（CC）ボタンでオン・オフできます。上の番号を押すと、そのステップへ移動します。</p>
+  <h2 class="sec" id="steps">ステップごとにやってみる<small>黄色い印が押す場所です。</small></h2>
+  <div class="stp" tabindex="0" role="group" aria-label="ステップごとにやってみる：一度に1ステップずつ">
+  <ol class="rows">
+    <li class="card row" id="s1"><div class="rt"><span class="rn" aria-hidden="true">1</span><div><h3><span class="sr">ステップ1 </span>CLIを接続する</h3><p>ディノを右クリックして、<b>CLI</b>でセッション名の横の<b>연결하기</b>（接続する）を押します。いくつもあるときは、[보이는 세션 모두 연결]（表示中のセッションをすべて接続）で一度につなげます。初めてのときは、先に[연결 도우미 설치…]（接続ヘルパーをインストール…）を押します。</p></div></div><figure class="rp"><img src="../../guide/img/chat-cli-1r.png" width="743" height="418" alt="ステップ1の画面：CLIを接続する"></figure></li>
+    <li class="card row" id="s2"><div class="rt"><span class="rn" aria-hidden="true">2</span><div><h3><span class="sr">ステップ2 </span>@で選ぶ</h3><p>入力欄のいちばん前に<b>@</b>を入力すると、接続中のCLIが出てきます。<b>↑↓</b>で選んで<b>Enter</b>を押します。</p></div></div><figure class="rp"><img src="../../guide/img/chat-cli-2r.png" width="800" height="450" alt="ステップ2の画面：@で選ぶ"></figure></li>
+    <li class="card row" id="s3"><div class="rt"><span class="rn" aria-hidden="true">3</span><div><h3><span class="sr">ステップ3 </span>送って答えをもらう</h3><p>名前の後ろに伝えたいことを書いて、Enterを押します。そのCLIの答えが<b>↪ @名前</b>の形で返ってきます。</p></div></div><figure class="rp"><img src="../../guide/img/chat-cli-3r.png" width="1080" height="607" alt="ステップ3の画面：送って答えをもらう"></figure></li>
+    <li class="card row" id="s4"><div class="rt"><span class="rn" aria-hidden="true">4</span><div><h3><span class="sr">ステップ4 </span>/ コマンドを選ぶ</h3><p>入力欄のいちばん前に<b>/</b>を入力すると、できることが出てきます。<b>↑↓</b>で選んで<b>Enter</b>を押します。</p></div></div><figure class="rp"><img src="../../guide/img/chat-cli-4r.png" width="1493" height="840" alt="ステップ4の画面：/ コマンドを選ぶ"></figure></li>
+    <li class="card row" id="s5"><div class="rt"><span class="rn" aria-hidden="true">5</span><div><h3><span class="sr">ステップ5 </span>/usageで使用量を見る</h3><p><b>/usage</b>を送ると、Claudeをどれくらい使ったかがすぐに表示されます。AIを呼び出さないので、使用量は増えません。</p></div></div><figure class="rp"><img src="../../guide/img/chat-cli-5r.png" width="1080" height="607" alt="ステップ5の画面：/usageで使用量を見る"></figure></li>
+    <li class="card row" id="s6"><div class="rt"><span class="rn" aria-hidden="true">6</span><div><h3><span class="sr">ステップ6 </span>/modelでClaudeを選ぶ</h3><p><b>/model</b>を送ると、ディノが使うClaudeを選ぶカードが出てきます。大人モードでだけ使えます。</p></div></div><figure class="rp"><img src="../../guide/img/chat-cli-6r.png" width="999" height="562" alt="ステップ6の画面：/modelでClaudeを選ぶ"></figure></li>
+  </ol>
+  </div>
+  <section class="know"><h2><i data-ic="help"></i>知っておきたいこと</h2><ul><li>CLIは、ターミナルで文字を使って指示するプログラムです。ここではClaude Codeのことです。</li><li>そのCLIが作業中のときは、今の作業が止まってから続けて伝えます。</li><li>一覧で<b>🔕</b>を押すと、そのCLIの通知だけがオフになります。もう一度押すとオンになります。</li><li>/ コマンドと使用量の表示は、小さいチャット画面でも同じように使えます。<b>/model sonnet</b>のように名前まで書くと、すぐに切り替わります。</li></ul></section>
+  <section class="stuck"><h2><i data-ic="help"></i>困ったとき</h2>
+    <div class="qa">
+      <div><b>「연결된 CLI가 없어요」（接続中のCLIがありません）と出ます</b>ターミナルでClaudeを起動し、何でもいいので一度メッセージを送ってから、ディノを右クリック → CLIで接続します。</div>
+      <div><b>名前を選びまちがえました</b>名前のすぐ後ろでBackspaceを押すと、名前がまるごと消えます。</div>
+    </div>
+    <p class="ft">それでもうまくいかないときは、<a href="https://github.com/NightWingCat/dinopet-releases/discussions/new?category=general" target="_blank" rel="noopener">不具合の報告</a>からお知らせください。</p>
+  </section>
+  <div class="pn"><a class="card" href="chat-files.html"><i data-ic="left"></i><span><small>前へ</small><b>ファイル・写真・音声を送る</b></span></a><a class="card nx" href="ai.html"><span><small>次</small><b>AI接続</b></span><i data-ic="right"></i></a></div>
+  </div>
+</div>
+</div></main><noscript><nav class="nojs" aria-label="メニュー"><a href="../index.html">Download</a> · <a href="../product.html">Product</a> · <a href="../guides.html">スタートガイド</a> · <a href="../../terms.html">利用規約（韓国語）</a> · <a href="../../privacy.html">プライバシーポリシー（韓国語）</a> · <a href="mailto:dinopet-support@googlegroups.com">お問い合わせ</a></nav></noscript><div id="foot"></div><script src="../../assets/site.js?v=26281452"></script><script src="../../assets/switch.js?v=18392a6a"></script></body></html>
