@@ -347,3 +347,6 @@ h3.sec.part { margin:22px 0 10px; font-size:19px; }
 .gtree summary:hover { background:#464D86; }
 .gtree details { margin-bottom:8px; }
 .gtree summary + ul { margin-top:4px; }
+/* 언어: what can be chosen is a link */
+a.lopt { color:var(--text); text-decoration:none; } a.lopt:hover { background:var(--raised); } a.lopt:focus-visible { outline:2px solid #fff; outline-offset:-2px; } .lopt.off { color:#9A9FA8; } .lopt.off .r { color:#A6ABB3; border-color:#7C8189; }
+:lang(en) { word-break:normal; } html:lang(en) .dc .osn { margin-right:.3em; }
