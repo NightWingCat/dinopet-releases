@@ -341,3 +341,9 @@ h3.sec.part { margin:22px 0 10px; font-size:19px; }
 /* 계정 guides: what works / what does not, side by side before the video */
 .facts { margin-bottom:20px; } .facts .qa { grid-template-columns:1fr 1fr; } .facts .qa b { margin-bottom:8px; } .facts .qa ul { font-size:14px; padding-left:18px; }
 @media (max-width:760px) { .facts .qa { grid-template-columns:1fr; } }
+/* the five big titles of the guide's list stand on a filled box (user 12/24 23:08); the chosen page keeps its own light box and white line */
+.gtree summary { background:#3A4070; color:#fff; border-radius:8px; }
+.gtree summary svg.ic { color:#fff; }
+.gtree summary:hover { background:#464D86; }
+.gtree details { margin-bottom:8px; }
+.gtree summary + ul { margin-top:4px; }
