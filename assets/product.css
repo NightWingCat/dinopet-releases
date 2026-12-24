@@ -70,22 +70,22 @@ h2.psec small { font-size:14.5px; font-weight:400; color:var(--sub); }
 
 /* ── the last page: a true circle — five icons 72° apart; its centre holds one group: the small dino, the two lines, Download (and on wide screens the plan line) ──
    --r: the radius · --t: from the top of .ring down to the circle's highest point (half an icon and the first name)
-   --cx/--cy: the icon's place on the circle · --s: 1 right half, -1 left half · --ax/--ay, --ex/--ey: its way in, a bend and the end (all in radii, from the centre) */
+   --cx/--cy: the icon's place on the circle (in radii, from the centre) · --n: its turn to light up, clockwise from the top */
 .feat.fin { --r:208px; --ic:40px; --t:calc(var(--ic) / 2 + 22px); --up:24px; --py:78px;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; text-align:center; padding:10px 24px 12px; }
 .ring { position:relative; z-index:0; width:calc(var(--r) * 2); height:calc(var(--r) * 2 + var(--t) + 6px); flex:none; }
 .ring::before { content:""; position:absolute; z-index:-2; left:0; top:var(--t); width:calc(var(--r) * 2); height:calc(var(--r) * 2); border:1px dashed #6D727A; border-radius:50%; }
 .ring ul { list-style:none; margin:0; padding:0; }
 .ring li { position:absolute; left:calc(50% + var(--cx) * var(--r) - var(--ic) / 2); top:calc(var(--t) + var(--r) + var(--cy) * var(--r) - var(--ic) / 2); width:var(--ic); height:var(--ic); font-size:15px; font-weight:700; line-height:1.3; }
-.ring li:nth-child(1) { --s:1; --cx:0; --cy:-1; --ax:0; --ay:-.82; --ex:0; --ey:-.67; }
-.ring li:nth-child(2) { --s:1; --cx:.951; --cy:-.309; --ax:.82; --ay:-.375; --ex:.5; --ey:-.45; }
-.ring li:nth-child(3) { --s:1; --cx:.588; --cy:.809; --ax:.8; --ay:.54; --ex:.6; --ey:.2; }
-.ring li:nth-child(4) { --s:-1; --cx:-.588; --cy:.809; --ax:.8; --ay:.54; --ex:.6; --ey:.2; }
-.ring li:nth-child(5) { --s:-1; --cx:-.951; --cy:-.309; --ax:.82; --ay:-.375; --ex:.5; --ey:-.45; }
+.ring li:nth-child(1) { --n:0; --cx:0; --cy:-1; }
+.ring li:nth-child(2) { --n:1; --cx:.951; --cy:-.309; }
+.ring li:nth-child(3) { --n:2; --cx:.588; --cy:.809; }
+.ring li:nth-child(4) { --n:3; --cx:-.588; --cy:.809; }
+.ring li:nth-child(5) { --n:4; --cx:-.951; --cy:-.309; }
 .ring li::before { content:""; position:absolute; z-index:-1; inset:-8px; background:var(--panel); border-radius:50%; }   /* the line stops around each icon and name */
 .ring li svg.ic { position:relative; z-index:3; display:block; width:var(--ic); height:var(--ic); color:#fff; stroke-width:1.5; }
 .ring li span { position:absolute; z-index:-1; left:50%; top:calc(100% + 1px); transform:translateX(-50%); padding:0 5px; background:var(--panel); white-space:nowrap; }
-.ring li:nth-child(1) span { top:auto; bottom:calc(100% + 1px); }   /* above the icon: the way in stays free */
+.ring li:nth-child(1) span { top:auto; bottom:calc(100% + 1px); }   /* above the icon */
 .ring li:nth-child(2) span, .ring li:nth-child(5) span { top:50%; transform:translateY(-50%); left:calc(100% + 1px); } .ring li:nth-child(5) span { left:auto; right:calc(100% + 1px); }   /* at the sides: beside the icon */
 .core { position:absolute; left:50%; top:calc(var(--t) + var(--r) - var(--up)); transform:translate(-50%, -50%); display:flex; flex-direction:column; align-items:center; }
 .fin h3 { font-size:21px; line-height:26px; margin:0; white-space:nowrap; }
@@ -94,20 +94,17 @@ h2.psec small { font-size:14.5px; font-weight:400; color:var(--sub); }
 .eater span { display:block; width:300%; height:100%; background:url("../product/dino-eat.png") 0 0 / 100% 100% no-repeat; image-rendering:pixelated; }   /* the app's own frames: rest · mouth open · chewing */
 .fin .btn { height:48px; padding:0 26px; font-size:17px; margin-top:16px; }
 .fin .small { position:absolute; left:50%; top:calc(var(--t) + var(--r) + var(--py)); transform:translateX(-50%); margin:0; color:var(--sub); font-size:13.5px; line-height:1.36; white-space:nowrap; } .fin .small span { display:block; }
-/* entering the page plays it once (product.js adds .play): one after another the icons drift towards the words and fade just before them,
-   the small dino over the words chews once, then the icons are back */
+.ring li::after { content:""; position:absolute; z-index:-1; inset:-14px; border-radius:50%; background:radial-gradient(circle, rgba(165,173,255,.55), rgba(165,173,255,0) 70%); opacity:0; }   /* the short glow */
+/* entering the page plays it once (product.js adds .play): the icons and their names light up one after another, clockwise, then the small dino chews once.
+   At rest everything is lit; dim exists only inside these running animations. */
 @media (prefers-reduced-motion:no-preference) {
-  .play .ring li svg.ic { animation:pgin 1.3s linear var(--at) both, pgback .5s ease-out 4.1s forwards; }
-  .play .ring li:nth-child(1) { --at:.1s; } .play .ring li:nth-child(2) { --at:.6s; } .play .ring li:nth-child(3) { --at:1.1s; } .play .ring li:nth-child(4) { --at:1.6s; } .play .ring li:nth-child(5) { --at:2.1s; }
-  .play .eater span { animation:pgchew .7s step-end 3.4s; }
+  .play .ring li { --at:calc(.3s + var(--n) * .35s); }
+  .play .ring li svg.ic { animation:pgicon .4s ease-out var(--at) backwards; } .play .ring li span { animation:pgname .3s ease-out var(--at) backwards; } .play .ring li::after { animation:pgglow .75s ease-out var(--at); }
+  .play .eater span { animation:pgchew .7s step-end 2.2s; }
 }
-@keyframes pgin {
-  0% { transform:none; opacity:1; }
-  50% { transform:translate(calc((var(--s) * var(--ax) - var(--cx)) * var(--r)), calc((var(--ay) - var(--cy)) * var(--r))) scale(.72); opacity:1; }
-  80% { opacity:.85; }
-  100% { transform:translate(calc((var(--s) * var(--ex) - var(--cx)) * var(--r)), calc((var(--ey) - var(--cy)) * var(--r))) scale(.4); opacity:0; }
-}
-@keyframes pgback { from { transform:scale(.6); opacity:0; } to { transform:none; opacity:1; } }
+@keyframes pgicon { 0% { color:#777C85; transform:none; } 45% { color:#fff; transform:scale(1.08); } 100% { color:#fff; transform:none; } }
+@keyframes pgname { from { color:#8E939C; } }
+@keyframes pgglow { 0%, 100% { opacity:0; } 35% { opacity:1; } }
 @keyframes pgchew { 0% { transform:translateX(-33.3333%); } 45%, 100% { transform:translateX(-66.6667%); } }
 
 .nb { white-space:nowrap; }
@@ -144,8 +141,8 @@ body[data-page="product"] main { overflow-x:clip; }     /* a waiting card stands
 @media (max-width:900px) {                              /* words above, picture below */
   .four { grid-template-columns:1fr 1fr; }
   .pgr.js .feat:not(.fin) { display:flex; flex-direction:column; align-items:stretch; gap:14px; }
-  .feat.fin { --r:236px; --ic:44px; } .ring li:nth-child(2), .ring li:nth-child(5) { --ax:.8; --ay:-.32; --ex:.62; --ey:-.33; }
-  .ring li:nth-child(2) span, .ring li:nth-child(5) span { top:auto; bottom:calc(100% + 1px); left:50%; right:auto; transform:translateX(-50%); }   /* above the icon: no room beside it, and the way in stays free */
+  .feat.fin { --r:236px; --ic:44px; }
+  .ring li:nth-child(2) span, .ring li:nth-child(5) span { top:auto; bottom:calc(100% + 1px); left:50%; right:auto; transform:translateX(-50%); }   /* above the icon: no room beside it */
   .pgr.js .fimg { flex:1 1 auto; } .pgr.js .fimg .pic { --pmin:160px; }
 }
 @media (max-width:720px) {
@@ -155,7 +152,6 @@ body[data-page="product"] main { overflow-x:clip; }     /* a waiting card stands
   .feat.fin { --r:min(39.4vw, 170px); --ic:38px; --t:calc(var(--ic) / 2 + 20px); --up:0px; --py:calc(var(--r) + 40px); padding:14px 4px; }
   .ring { height:calc(var(--r) * 2 + var(--t) + 88px); }   /* the plan line stands under the circle, big enough to read */
   .ring li { font-size:13px; } .ring li span { padding:0 3px; line-height:1.25; }
-  .ring li:nth-child(1) { --ay:-.82; --ey:-.66; } .ring li:nth-child(2), .ring li:nth-child(5) { --ax:.72; --ay:-.36; --ex:.45; --ey:-.42; } .ring li:nth-child(3), .ring li:nth-child(4) { --ax:.74; --ay:.66; --ex:.7; --ey:.36; }
   .ring li:nth-child(5) span { white-space:normal; width:54px; padding:0; } .ring li::before { inset:-6px; }
   .fin h3 { font-size:min(4.1vw, 18px); line-height:22px; } .fin .big { font-size:min(7.7vw, 33px); line-height:36px; } .eater { margin-bottom:2px; }
   .fin .btn { margin-top:12px; } .fin .small { font-size:min(4vw, 16px); line-height:1.45; }
