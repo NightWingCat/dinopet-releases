@@ -37,28 +37,34 @@ var OS = {
 };
 function ic(n, c) { return '<svg class="ic' + (c ? ' ' + c : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + P[n] + '</svg>'; }
 var B = document.body, root = B.dataset.root || '', cur = B.dataset.page, q = new URLSearchParams(location.search);
+// 언어 (user 12/24): 한국어 · English, 日本語 later. Download, Product and DinoWorld have English; the other pages are Korean and the English menu says so
+var EN = document.documentElement.lang === 'en', L = function (ko, en) { return EN ? en : ko; }, here_ = location.pathname.split('/').pop() || 'index.html', both = /^(index|product|dinoworld)\.html$/.test(here_) && !/\/guide\//.test(location.pathname);
+var home = EN ? '' : root;
 var REL = 'https://github.com/NightWingCat/dinopet-releases';
 // The Product tab: [Download] [Product] [시작 가이드] [언어 ▾]
 var PRODUCT = 'product.html';
-var langs = '<div class="lopt on" role="menuitemradio" aria-checked="true"><span>한국어</span><span class="r">' + ic('check') + '사용 중</span></div>' +
-            '<div class="lopt off" role="menuitemradio" aria-checked="false" aria-disabled="true"><span>English</span><span class="r">Coming soon</span></div>';
-function sw(c) { return '<a class="sw' + (c || '') + '" href="' + root + 'dinoworld.html" role="switch" aria-checked="false" aria-label="DinoPet을 보고 있어요. 누르면 DinoWorld로 가요"><span>DinoPet</span><span>DinoWorld</span><i><img class="px" src="' + root + 'dino.png" alt=""><img class="d3" src="' + root + 'dinoworld/dino-face.webp" alt=""></i></a>'; }
-function here(k) { return cur === k ? '<span class="r">지금 여기</span>' : ''; }
+function lopt(code, name, on, href) { return on ? '<a class="lopt on" role="menuitemradio" aria-checked="true" lang="' + code + '" href="' + href + '" data-lang="' + code + '"><span>' + name + '</span><span class="r">' + ic('check') + L('사용 중', 'On') + '</span></a>'
+  : '<a class="lopt" role="menuitemradio" aria-checked="false" lang="' + code + '" href="' + href + '" data-lang="' + code + '"><span>' + name + '</span></a>'; }
+var langs = lopt('ko', '한국어', !EN, both ? (EN ? '../' : '') + here_ : '#') + lopt('en', 'English', EN, both ? (EN ? '' : 'en/') + here_ : root + 'en/index.html') +
+            '<div class="lopt off" role="menuitemradio" aria-checked="false" aria-disabled="true"><span lang="ja">日本語</span><span class="r">' + L('준비 중', 'Coming soon') + '</span></div>';
+document.addEventListener('click', function (e) { var a = e.target.closest('[data-lang]'); if (!a) return; try { localStorage.setItem('lang', a.dataset.lang); } catch (x) {} if (a.getAttribute('href') === '#') { e.preventDefault(); set('lang-open', false); } });
+function sw(c) { return '<a class="sw' + (c || '') + '" href="' + home + 'dinoworld.html" role="switch" aria-checked="false" aria-label="' + L('DinoPet을 보고 있어요. 누르면 DinoWorld로 가요', 'You are on DinoPet. Press to go to DinoWorld') + '"><span>DinoPet</span><span>DinoWorld</span><i><img class="px" src="' + root + 'dino.png" alt=""><img class="d3" src="' + root + 'dinoworld/dino-face.webp" alt=""></i></a>'; }
+function here(k) { return cur === k ? '<span class="r">' + L('지금 여기', 'You are here') + '</span>' : ''; }
 document.getElementById('top').innerHTML =
- '<nav class="top" aria-label="메뉴"><div class="wrap in"><a class="brand" href="' + root + 'index.html"><img src="' + root + 'dino.png" alt="">DinoPet</a>' + sw() +
- '<div class="menu"><a href="' + root + 'index.html"' + (cur === 'dl' ? ' class="cur" aria-current="page"' : '') + '>' + ic('download') + 'Download</a>' +
- (PRODUCT ? '<a href="' + root + PRODUCT + '"' + (cur === 'product' ? ' class="cur" aria-current="page"' : '') + '>' + ic('monitor') + 'Product</a>' : '') +
- '<a href="' + root + 'guides.html"' + (cur === 'guide' ? ' class="cur" aria-current="page"' : '') + '>' + ic('book') + '시작 가이드</a>' +
- '<div class="lang"><button class="lbtn" type="button" aria-haspopup="true" aria-expanded="false">' + ic('globe') + '언어' + ic('down', 'chev') + '</button><div class="lang-pop" role="menu">' + langs + '</div></div></div>' +
- '<button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false">' + ic('menu', 'm') + ic('x', 'x') + '</button></div>' +
- '<div class="sheet"><a class="srow' + (cur === 'dl' ? ' cur' : '') + '" href="' + root + 'index.html">' + ic('download') + 'Download' + here('dl') + '</a>' +
- (PRODUCT ? '<a class="srow' + (cur === 'product' ? ' cur' : '') + '" href="' + root + PRODUCT + '">' + ic('monitor') + 'Product' + here('product') + '</a>' : '') +
- '<a class="srow' + (cur === 'guide' ? ' cur' : '') + '" href="' + root + 'guides.html">' + ic('book') + '시작 가이드' + here('guide') + '</a>' +
- '<a class="srow" href="' + root + 'dinoworld.html"><img src="' + root + 'dinoworld/dino-face.webp" alt="" width="18" height="22">DinoWorld<span class="r">2027년 말 공개 예정</span></a><hr>' +
- '<a class="srow lg" role="button" tabindex="0" aria-expanded="false">' + ic('globe') + '언어<span class="r">한국어' + ic('down', 'chev') + '</span></a><div class="sub-lang">' + langs + '</div></div></nav>' + (cur === 'dl' ? '<div class="swrow">' + sw() + '</div>' : '') + '<div class="scrim"></div>';
-document.getElementById('foot').innerHTML = '<footer><div class="wrap in"><span>© 2026 NightWingCat. All rights reserved. · 글꼴: <a href="' + root + 'Pretendard-OFL.txt">Pretendard (OFL)</a> · 가이드 영상 목소리: <a href="' + root + 'guide/video/CREDITS.txt">Supertonic 3 (AI 목소리, OpenRAIL-M)</a> · 음악: <a href="https://opengameart.org/content/peaceful-theme" target="_blank" rel="noopener">peaceful theme, pebonius (CC0)</a></span>' +
- '<span class="links"><a href="' + root + 'terms.html">이용 약관</a><a href="' + root + 'privacy.html">개인정보 처리방침</a>' +
- '<a href="mailto:dinopet-support@googlegroups.com">문의</a></span></div></footer>';
+ '<nav class="top" aria-label="' + L('메뉴', 'Menu') + '"><div class="wrap in"><a class="brand" href="' + home + 'index.html"><img src="' + root + 'dino.png" alt="">DinoPet</a>' + sw() +
+ '<div class="menu"><a href="' + home + 'index.html"' + (cur === 'dl' ? ' class="cur" aria-current="page"' : '') + '>' + ic('download') + 'Download</a>' +
+ (PRODUCT ? '<a href="' + home + PRODUCT + '"' + (cur === 'product' ? ' class="cur" aria-current="page"' : '') + '>' + ic('monitor') + 'Product</a>' : '') +
+ '<a href="' + root + 'guides.html"' + (cur === 'guide' ? ' class="cur" aria-current="page"' : '') + '>' + ic('book') + L('시작 가이드', 'Start guide') + '</a>' +
+ '<div class="lang"><button class="lbtn" type="button" aria-haspopup="true" aria-expanded="false">' + ic('globe') + L('언어', 'Language') + ic('down', 'chev') + '</button><div class="lang-pop" role="menu">' + langs + '</div></div></div>' +
+ '<button class="burger" type="button" aria-label="' + L('메뉴 열기', 'Open menu') + '" aria-expanded="false">' + ic('menu', 'm') + ic('x', 'x') + '</button></div>' +
+ '<div class="sheet"><a class="srow' + (cur === 'dl' ? ' cur' : '') + '" href="' + home + 'index.html">' + ic('download') + 'Download' + here('dl') + '</a>' +
+ (PRODUCT ? '<a class="srow' + (cur === 'product' ? ' cur' : '') + '" href="' + home + PRODUCT + '">' + ic('monitor') + 'Product' + here('product') + '</a>' : '') +
+ '<a class="srow' + (cur === 'guide' ? ' cur' : '') + '" href="' + root + 'guides.html">' + ic('book') + L('시작 가이드', 'Start guide (Korean)') + here('guide') + '</a>' +
+ '<a class="srow" href="' + home + 'dinoworld.html"><img src="' + root + 'dinoworld/dino-face.webp" alt="" width="18" height="22">DinoWorld<span class="r">' + L('2027년 말 공개 예정', 'Late 2027') + '</span></a><hr>' +
+ '<a class="srow lg" role="button" tabindex="0" aria-expanded="false">' + ic('globe') + L('언어', 'Language') + '<span class="r">' + L('한국어', 'English') + ic('down', 'chev') + '</span></a><div class="sub-lang">' + langs + '</div></div></nav>' + (cur === 'dl' ? '<div class="swrow">' + sw() + '</div>' : '') + '<div class="scrim"></div>';
+document.getElementById('foot').innerHTML = '<footer><div class="wrap in"><span>© 2026 NightWingCat. All rights reserved. · ' + L('글꼴', 'Font') + ': <a href="' + root + 'Pretendard-OFL.txt">Pretendard (OFL)</a> · ' + L('가이드 영상 목소리', 'Guide video voice') + ': <a href="' + root + 'guide/video/CREDITS.txt">Supertonic 3 (' + L('AI 목소리', 'AI voice') + ', OpenRAIL-M)</a> · ' + L('음악', 'Music') + ': <a href="https://opengameart.org/content/peaceful-theme" target="_blank" rel="noopener">peaceful theme, pebonius (CC0)</a></span>' +
+ '<span class="links"><a href="' + root + 'terms.html">' + L('이용 약관', 'Terms (Korean)') + '</a><a href="' + root + 'privacy.html">' + L('개인정보 처리방침', 'Privacy policy (Korean)') + '</a>' +
+ '<a href="mailto:dinopet-support@googlegroups.com">' + L('문의', 'Contact') + '</a></span></div></footer>';
 document.querySelectorAll('[data-ic]').forEach(function (e) { e.outerHTML = ic(e.dataset.ic, e.className); });
 document.querySelectorAll('[data-os]').forEach(function (e) { e.outerHTML = '<svg class="os" viewBox="0 0 24 24" aria-hidden="true">' + OS[e.dataset.os] + '</svg>'; });
 
@@ -72,7 +78,7 @@ document.querySelectorAll('[data-os]').forEach(function (e) { e.outerHTML = '<sv
 function set(cls, on) {
   B.classList.toggle(cls, on);
   var b = cls === 'menu-open' ? document.querySelector('.burger') : null;
-  if (b) { b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', on ? '메뉴 닫기' : '메뉴 열기'); }
+  if (b) { b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', on ? L('메뉴 닫기', 'Close menu') : L('메뉴 열기', 'Open menu')); }
   if (cls === 'lang-open') document.querySelectorAll('.lbtn, .srow.lg').forEach(function (e) { e.setAttribute('aria-expanded', on); });
 }
 document.querySelector('.lbtn').onclick = function (e) { e.stopPropagation(); set('lang-open', !B.classList.contains('lang-open')); };
@@ -104,7 +110,7 @@ if (list) (function () {
     data.slice(page * PER, page * PER + PER).forEach(function (u, i) {
       var d = el('details', 'ver'); if (page === 0 && i === 0) d.open = true;
       var s = el('summary'); s.appendChild(el('span', 'v', 'v' + u.version)); s.appendChild(el('span', 'd', u.date || ''));
-      if (page === 0 && i === 0) s.appendChild(el('span', 'badge', '최신'));
+      if (page === 0 && i === 0) s.appendChild(el('span', 'badge', L('최신', 'Latest')));
       d.appendChild(s);
       var ul = el('ul', 'items');
       (u.items || []).forEach(function (t) {
@@ -112,8 +118,9 @@ if (list) (function () {
         if (m) { li.appendChild(el('b', null, m[1] + ' · ')); li.appendChild(document.createTextNode(m[2])); } else li.textContent = t;
         ul.appendChild(li);
       });
+      if (EN) ul.lang = 'ko';
       d.appendChild(ul);
-      if (u.fixes && u.fixes.length) d.appendChild(el('p', 'fixes', '고친 접수: ' + u.fixes.map(function (_, n) { return '#' + (n + 1); }).join(' ')));   // plain text only
+      if (u.fixes && u.fixes.length) d.appendChild(el('p', 'fixes', L('고친 접수: ', 'Fixed reports: ') + u.fixes.map(function (_, n) { return '#' + (n + 1); }).join(' ')));   // plain text only
       list.appendChild(d);
     });
     var pages = Math.ceil(data.length / PER);
@@ -128,14 +135,14 @@ if (list) (function () {
   function show(on, scroll) { box.hidden = !on; opener.setAttribute('aria-expanded', on); if (on && scroll) box.scrollIntoView({ block: 'start' }); }
   opener.onclick = function (e) { e.preventDefault(); show(box.hidden, true); };
   if (location.hash === '#updates' || q.get('updates')) show(true, location.hash === '#updates');
-  fetch('updates.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+  fetch(root + 'updates.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
     data = Array.isArray(j) ? j : []; render();
     if (location.hash === '#updates' && !box.hidden) box.scrollIntoView({ block: 'start' });   // the page was too short to scroll before the list came
     // 📱 the Android button gives DinoPet_<version>.apk from 1.42.1 on
     var v = data[0] && data[0].version, a = document.querySelector('a[href$="DinoPet-android.apk"]');
     function num(s) { var p = String(s).split('.'); return (+p[0] || 0) * 10000 + (+p[1] || 0) * 100 + (+p[2] || 0); }
     if (a && v && /^\d+(\.\d+){2}$/.test(v) && num(v) >= 14201) a.href = REL + '/releases/download/v' + v + '/DinoPet_' + v + '.apk';
-  }).catch(function () { list.innerHTML = '<p class="hint">업데이트 내역을 불러오지 못했어요.</p>'; });
+  }).catch(function () { list.innerHTML = '<p class="hint">' + L('업데이트 내역을 불러오지 못했어요.', 'Could not load the list.') + '</p>'; });
 })();
 
 // guide page: the step strip follows the video; a step in the strip jumps the video there

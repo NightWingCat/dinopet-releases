@@ -1,6 +1,7 @@
 /* Product page pager: one card at a time — arrows on both sides, numbered dots, '3 / 6', ← → keys, swipe.
    The same behaviour as the guides' step pager (site.js); without this script every page is simply stacked. */
 (function () {
+  var EN = document.documentElement.lang === 'en';
   var pgr = document.querySelector('.pgr'), box = pgr && pgr.querySelector('.feats'), pages = box ? [].slice.call(box.querySelectorAll('.feat')) : [];
   if (pages.length < 2) return;
   var n = pages.length, at = -1;
@@ -9,11 +10,11 @@
     b.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>'; return b;
   }
   function name(p) { return p.querySelector('h3').firstChild.textContent; }   // the title without its small line
-  var prev = btn('pga p', 'M15 6l-6 6 6 6', '이전 장'), next = btn('pga n', 'M9 6l6 6-6 6', '다음 장');
+  var prev = btn('pga p', 'M15 6l-6 6 6 6', EN ? 'Previous page' : '이전 장'), next = btn('pga n', 'M9 6l6 6-6 6', EN ? 'Next page' : '다음 장');
   var bar = document.createElement('div'), dots = document.createElement('div'), cnt = document.createElement('span');
   bar.className = 'pgb'; dots.className = 'pgd'; cnt.className = 'pgc'; cnt.setAttribute('aria-live', 'polite'); cnt.setAttribute('aria-atomic', 'true');
   pages.forEach(function (p, i) {
-    var d = document.createElement('button'); d.type = 'button'; d.textContent = i + 1; d.setAttribute('aria-label', (i + 1) + '장 보기: ' + name(p));
+    var d = document.createElement('button'); d.type = 'button'; d.textContent = i + 1; d.setAttribute('aria-label', EN ? 'Page ' + (i + 1) + ': ' + name(p) : (i + 1) + '장 보기: ' + name(p));
     d.onclick = function () { pick(i); }; dots.appendChild(d);
   });
   bar.appendChild(dots); bar.appendChild(cnt); pgr.insertBefore(prev, box); pgr.appendChild(next); pgr.appendChild(bar); pgr.classList.add('js');
@@ -24,7 +25,7 @@
     prev.disabled = i === 0; next.disabled = i === n - 1; at = i;
     cnt.innerHTML = '<span aria-hidden="true">' + (i + 1) + ' / ' + n + '</span><span class="sr"></span>';
     play();
-    cnt.lastChild.textContent = n + '장 중 ' + (i + 1) + '장: ' + name(pages[i]);
+    cnt.lastChild.textContent = EN ? 'Page ' + (i + 1) + ' of ' + n + ': ' + name(pages[i]) : n + '장 중 ' + (i + 1) + '장: ' + name(pages[i]);
   }
   // the last page lights its icons up each time its circle comes into view: all five icons must be on the screen, or half of the circle where the
   // screen is too low for that (on a phone the dots stand below a long card, so the motion could end before the circle was seen). Until then it waits dim (.wait, which lights up by itself after a while). At rest (neither

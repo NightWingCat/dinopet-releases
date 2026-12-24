@@ -6,3 +6,5 @@ s.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.bu
 if(!document.getElementById('dw-vt')){var t=document.createElement('style');t.id='dw-vt';t.textContent='@view-transition{navigation:auto}';document.head.appendChild(t)}
 s.classList.toggle('on');setTimeout(function(){location.href=s.href},matchMedia('(prefers-reduced-motion: reduce)').matches?0:300)});
 addEventListener('pageshow',function(e){if(e.persisted)s.classList.toggle('on',was)})})})();
+// 언어 on the DinoWorld page (the other pages: site.js)
+;(function(){var d=document.querySelector('.lng');if(!d)return;d.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}})});document.addEventListener('click',function(e){if(!d.contains(e.target))d.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape')d.open=false})})();
