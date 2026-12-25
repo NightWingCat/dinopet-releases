@@ -20,6 +20,7 @@ var P = {
  phone:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ eye:'<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g>',
  eyeoff:'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24M1 1l22 22"/>',
  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
  user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
@@ -46,7 +47,7 @@ var REL = 'https://github.com/NightWingCat/dinopet-releases';
 var PRODUCT = 'product.html';
 function lopt(code, name, on, href) { return on ? '<a class="lopt on" role="menuitemradio" aria-checked="true" lang="' + code + '" href="' + href + '" data-lang="' + code + '"><span>' + name + '</span><span class="r">' + ic('check') + L('사용 중', 'On', '使用中') + '</span></a>'
   : '<a class="lopt" role="menuitemradio" aria-checked="false" lang="' + code + '" href="' + href + '" data-lang="' + code + '"><span>' + name + '</span></a>'; }
-var langs = [['ko', '한국어', ''], ['en', 'English', 'en/'], ['ja', '日本語', 'ja/']].map(function (l) { return lopt(l[0], l[1], LANG === l[0], LANG === l[0] ? '#' : root + l[2] + here_); }).join('');
+var langs = [['ko', '한국어', ''], ['en', 'English', 'en/'], ['ja', '日本語', 'ja/']].map(function (l) { return lopt(l[0], l[1], LANG === l[0], LANG === l[0] ? '#' : root + l[2] + (B.dataset.only ? 'guide/ai.html' : here_)); }).join('');
 document.addEventListener('click', function (e) { var a = e.target.closest('[data-lang]'); if (!a) return; try { localStorage.setItem('lang', a.dataset.lang); } catch (x) {} if (a.getAttribute('href') === '#') { e.preventDefault(); set('lang-open', false); } });
 function sw(c) { return '<a class="sw' + (c || '') + '" href="' + home + 'dinoworld.html" role="switch" aria-checked="false" aria-label="' + L('DinoPet을 보고 있어요. 누르면 DinoWorld로 가요', 'You are on DinoPet. Press to go to DinoWorld', 'DinoPetを見ています。押すとDinoWorldへ行きます') + '"><span>DinoPet</span><span>DinoWorld</span><i><img class="px" src="' + root + 'dino.png" alt=""><img class="d3" src="' + root + 'dinoworld/dino-face.webp" alt=""></i></a>'; }
 function here(k) { return cur === k ? '<span class="r">' + L('지금 여기', 'You are here', '今ここ') + '</span>' : ''; }
