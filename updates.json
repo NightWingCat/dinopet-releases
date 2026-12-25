@@ -1,5 +1,17 @@
 [
  {
+  "version": "3.2.5",
+  "date": "2026-12-25",
+  "items": [
+   "Windows: 이름 바꾸기, 연결 도우미 설치처럼 묻는 창을 열면 오류 창이 계속 뜨던 것. 3.2.3과 3.2.4에 있던 문제예요.",
+   "맥, 폰, 워치는 3.2.4와 같아요.",
+   "Windows에서 3.2.3이나 3.2.4를 쓰고 있다면 앱 안에서 업데이트가 안 될 수 있어요. 디노를 우클릭해 [종료]한 뒤, 다운로드 사이트에서 3.2.5를 다시 받아 실행하세요. 대화와 설정은 그대로예요. 컴퓨터 켤 때 함께 켜지게 해 두었다면, 새 디노의 메뉴에서 그 설정을 껐다가 다시 켜 주세요.",
+   "English: If you use 3.2.3 or 3.2.4 on Windows, updating inside the app may not work. Right-click the dino and quit it, then download 3.2.5 from the download site and run it. Your chats and settings stay. If the dino starts with your computer, turn that setting off and on again in the new one.",
+   "日本語：Windowsで3.2.3または3.2.4をお使いの場合、アプリ内でアップデートできないことがあります。ディノを右クリックして終了してから、ダウンロードサイトで3.2.5をダウンロードし直して実行してください。会話と設定はそのまま残ります。パソコンの起動時にディノも起動する設定なら、新しいディノのメニューで一度オフにしてからオンに戻してください。"
+  ],
+  "fixes": []
+ },
+ {
   "version": "3.2.4",
   "date": "2026-12-25",
   "items": [
