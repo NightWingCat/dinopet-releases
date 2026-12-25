@@ -364,3 +364,4 @@ html:lang(ja) body, html:lang(ja) button { font-family:'Hiragino Sans','Hiragino
 .intro video{display:block;width:100%;max-width:880px;margin:0 auto;height:auto;aspect-ratio:16/9;border-radius:12px;background:#1E1F22}
 .dl .dc{min-width:0}
 .warn{word-break:keep-all;overflow-wrap:anywhere;margin:6px 0 12px;font-size:14px;line-height:1.55;color:#B5BAC1}.warn summary{cursor:pointer;color:#F2F3F5;padding:8px 0;min-height:44px;display:flex;align-items:center;list-style:none}.warn summary::-webkit-details-marker{display:none}.warn summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 10px 0 3px}.warn[open] summary::before{transform:rotate(45deg)}.warn p{margin:0 0 8px}html[lang=ja] .dl .dc{word-break:normal;overflow-wrap:anywhere}
+@media (min-width:760px){.more:has(> :nth-child(4)){grid-template-columns:1fr 1fr}}
