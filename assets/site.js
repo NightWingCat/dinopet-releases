@@ -121,7 +121,9 @@ if (list) (function () {
       });
       if (LANG !== 'ko') ul.lang = 'ko';
       d.appendChild(ul);
-      if (u.fixes && u.fixes.length) d.appendChild(el('p', 'fixes', L('고친 접수: ', 'Fixed reports: ', '直した報告：') + u.fixes.map(function (_, n) { return '#' + (n + 1); }).join(' ')));   // plain text only
+      var said = (u.fixes || []).filter(function (x) { return typeof x === 'string' && !/^https?:/.test(x); });
+      if (said.length) { d.appendChild(el('p', 'fixes', L('고친 것', 'Fixed', '直したこと'))); var fl = el('ul'); if (LANG !== 'ko') fl.lang = 'ko'; said.forEach(function (x) { var li = el('li'); li.textContent = x; fl.appendChild(li); }); d.appendChild(fl); }
+      else if (u.fixes && u.fixes.length) d.appendChild(el('p', 'fixes', L('고친 접수: ', 'Fixed reports: ', '直した報告：') + u.fixes.map(function (_, n) { return '#' + (n + 1); }).join(' ')));   // plain text only
       list.appendChild(d);
     });
     var pages = Math.ceil(data.length / PER);

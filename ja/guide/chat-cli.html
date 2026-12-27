@@ -41,7 +41,7 @@
   <h2 class="sec" id="steps">ステップごとにやってみる<small>黄色い印が押す場所です。</small></h2>
   <div class="stp" tabindex="0" role="group" aria-label="ステップごとにやってみる：一度に1ステップずつ">
   <ol class="rows">
-    <li class="card row" id="s1"><div class="rt"><span class="rn" aria-hidden="true">1</span><div><h3><span class="sr">ステップ1 </span>CLIを接続する</h3><p>ディノを右クリックして、<b>CLI</b>でセッション名の横の<b>연결하기</b>（接続する）を押します。いくつもあるときは、[보이는 세션 모두 연결]（表示中のセッションをすべて接続）で一度につなげます。初めてのときは、先に[연결 도우미 설치…]（接続ヘルパーをインストール…）を押します。</p></div></div><figure class="rp"><img src="../../guide/img/chat-cli-1r.png" width="743" height="418" alt="ステップ1の画面：CLIを接続する"></figure></li>
+    <li class="card row" id="s1"><div class="rt"><span class="rn" aria-hidden="true">1</span><div><h3><span class="sr">ステップ1 </span>CLIを接続する</h3><p>ディノを右クリックして、<b>CLI</b>でセッション名の横の<b>接続する</b>を押します。いくつもあるときは、[見えているセッションをすべて接続]で一度につなげます。初めてのときは、先に[接続ヘルパーをインストール…]を押します。</p></div></div><figure class="rp"><img src="../../guide/img/chat-cli-1r.png" width="743" height="418" alt="ステップ1の画面：CLIを接続する"></figure></li>
     <li class="card row" id="s2"><div class="rt"><span class="rn" aria-hidden="true">2</span><div><h3><span class="sr">ステップ2 </span>@で選ぶ</h3><p>入力欄のいちばん前に<b>@</b>を入力すると、接続中のCLIが出てきます。<b>↑↓</b>で選んで<b>Enter</b>を押します。</p></div></div><figure class="rp"><img src="../../guide/img/chat-cli-2r.png" width="800" height="450" alt="ステップ2の画面：@で選ぶ"></figure></li>
     <li class="card row" id="s3"><div class="rt"><span class="rn" aria-hidden="true">3</span><div><h3><span class="sr">ステップ3 </span>送って答えをもらう</h3><p>名前の後ろに伝えたいことを書いて、Enterを押します。そのCLIの答えが<b>↪ @名前</b>の形で返ってきます。</p></div></div><figure class="rp"><img src="../../guide/img/chat-cli-3r.png" width="1080" height="607" alt="ステップ3の画面：送って答えをもらう"></figure></li>
     <li class="card row" id="s4"><div class="rt"><span class="rn" aria-hidden="true">4</span><div><h3><span class="sr">ステップ4 </span>/ コマンドを選ぶ</h3><p>入力欄のいちばん前に<b>/</b>を入力すると、できることが出てきます。<b>↑↓</b>で選んで<b>Enter</b>を押します。</p></div></div><figure class="rp"><img src="../../guide/img/chat-cli-4r.png" width="1493" height="840" alt="ステップ4の画面：/ コマンドを選ぶ"></figure></li>
@@ -49,10 +49,10 @@
     <li class="card row" id="s6"><div class="rt"><span class="rn" aria-hidden="true">6</span><div><h3><span class="sr">ステップ6 </span>/modelでClaudeを選ぶ</h3><p><b>/model</b>を送ると、ディノが使うClaudeを選ぶカードが出てきます。大人モードでだけ使えます。</p></div></div><figure class="rp"><img src="../../guide/img/chat-cli-6r.png" width="999" height="562" alt="ステップ6の画面：/modelでClaudeを選ぶ"></figure></li>
   </ol>
   </div>
-  <section class="know"><h2><i data-ic="help"></i>知っておきたいこと</h2><ul><li>CLIは、ターミナルで文字を使って指示するプログラムです。ここではClaude Codeのことです。</li><li>そのCLIが作業中のときは、今の作業が止まってから続けて伝えます。</li><li>一覧で<b>🔕</b>を押すと、そのCLIの通知だけがオフになります。もう一度押すとオンになります。</li><li>/ コマンドと使用量の表示は、小さいチャット画面でも同じように使えます。<b>/model sonnet</b>のように名前まで書くと、すぐに切り替わります。</li></ul></section>
+  <section class="know"><h2><i data-ic="help"></i>知っておきたいこと</h2><ul><li>CLIは、ターミナルで文字を使って指示するプログラムです。ここではClaude Codeのことです。</li><li>そのCLIが作業中のときは、今の作業が止まってから続けて伝えます。</li><li>休んでいるCLIにすぐ答えてほしいときは、ディノを右クリック › システム · 環境設定 › [接続・お知らせ]で[パソコン操作をオンにする…]を押しておきます。オフのときは、次にターミナルへ入力したときに一緒に届きます。</li><li>一覧で<b>🔕</b>を押すと、そのCLIの通知だけがオフになります。もう一度押すとオンになります。</li><li>/ コマンドと使用量の表示は、小さいチャット画面でも同じように使えます。<b>/model sonnet</b>のように名前まで書くと、すぐに切り替わります。</li></ul></section>
   <section class="stuck"><h2><i data-ic="help"></i>困ったとき</h2>
     <div class="qa">
-      <div><b>「연결된 CLI가 없어요」（接続中のCLIがありません）と出ます</b>ターミナルでClaudeを起動し、何でもいいので一度メッセージを送ってから、ディノを右クリック → CLIで接続します。</div>
+      <div><b>「接続したCLIがありません」と出ます</b>ターミナルでClaudeを起動し、何でもいいので一度メッセージを送ってから、ディノを右クリック → CLIで接続します。</div>
       <div><b>名前を選びまちがえました</b>名前のすぐ後ろでBackspaceを押すと、名前がまるごと消えます。</div>
     </div>
     <p class="ft">それでもうまくいかないときは、<a href="https://github.com/NightWingCat/dinopet-releases/discussions/new?category=general" target="_blank" rel="noopener">不具合の報告</a>からお知らせください。</p>
@@ -60,4 +60,4 @@
   <div class="pn"><a class="card" href="chat-files.html"><i data-ic="left"></i><span><small>前へ</small><b>ファイル・写真・音声を送る</b></span></a><a class="card nx" href="ai.html"><span><small>次</small><b>AI接続</b></span><i data-ic="right"></i></a></div>
   </div>
 </div>
-</div></main><noscript><nav class="nojs" aria-label="メニュー"><a href="../index.html">Download</a> · <a href="../product.html">Product</a> · <a href="../guides.html">スタートガイド</a> · <a href="../terms.html">利用規約</a> · <a href="../privacy.html">プライバシーポリシー</a> · <a href="mailto:dinopet-support@googlegroups.com">お問い合わせ</a></nav></noscript><div id="foot"></div><script src="../../assets/site.js?v=21e1f02a"></script><script src="../../assets/switch.js?v=18392a6a"></script></body></html>
+</div></main><noscript><nav class="nojs" aria-label="メニュー"><a href="../index.html">Download</a> · <a href="../product.html">Product</a> · <a href="../guides.html">スタートガイド</a> · <a href="../terms.html">利用規約</a> · <a href="../privacy.html">プライバシーポリシー</a> · <a href="mailto:dinopet-support@googlegroups.com">お問い合わせ</a></nav></noscript><div id="foot"></div><script src="../../assets/site.js?v=876c6c26"></script><script src="../../assets/switch.js?v=18392a6a"></script></body></html>
