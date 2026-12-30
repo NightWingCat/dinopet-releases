@@ -172,5 +172,8 @@ body[data-page="product"] main { overflow-x:clip; }     /* a waiting card stands
   .fin h3 { font-size:min(4.1vw, 18px); line-height:22px; } .fin .big { font-size:min(7.7vw, 33px); line-height:36px; } .eater { margin-bottom:2px; }
   .fin .btn { margin-top:12px; } .fin .small { font-size:min(4vw, 16px); line-height:1.45; }
 }
+/* site.css balances English and Japanese lines, and that undoes nowrap: the last page's lines stay one line each */
+:is(:lang(en),:lang(ja)) .fin :is(h3,.big,.small) { white-space:nowrap; text-wrap:nowrap; }
+@media (max-width:720px) { :lang(ja) .ring li:nth-child(2) span { font-size:11px; } :lang(en) .ring li:nth-child(5) span { white-space:nowrap; width:max-content; } :is(:lang(en),:lang(ja)) .fin .small { white-space:normal; text-wrap:balance; width:min(86vw, 420px); } }
 /* without scripts: plain links instead of the top bar */
 .nojs { background:var(--base); border-top:1px solid var(--edge); padding:16px 24px; color:var(--sub); font-size:14px; line-height:2; text-align:center; } .nojs a { text-decoration:underline; }
