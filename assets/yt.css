@@ -1,0 +1,8 @@
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#17181B;overflow:hidden}
+.yt>button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.yt>button img{display:block;width:100%;height:100%;object-fit:cover}
+.yt>button::after{content:"";position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px;border-radius:50%;background:rgba(17,18,20,.86) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center/38px no-repeat;border:2px solid #fff}
+.yt>button:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.intro .yt{max-width:880px;margin:0 auto;border-radius:12px}
+.ythelp{margin:10px 16px;font-size:.95em;text-align:center}.ythelp a{text-decoration:underline}
