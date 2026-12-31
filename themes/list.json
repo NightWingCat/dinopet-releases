@@ -439,7 +439,7 @@
      "グレー"
     ]
    },
-   "size": 1698,
+   "size": 1691,
    "files": [
     {
      "name": "theme.json",
@@ -448,8 +448,8 @@
     },
     {
      "name": "boxline.png",
-     "size": 130,
-     "sha256": "ba2b0a1eb308a4e3344fe8a7cd94d226149064abef24a01bd2e5f0ba56294288"
+     "size": 123,
+     "sha256": "535920234402af737b969e4a552d99830b6e8c7cbd724d7a3fc4c0934598005c"
     },
     {
      "name": "dino.png",
