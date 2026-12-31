@@ -372,3 +372,5 @@ html:lang(ja) body, html:lang(ja) button { font-family:'Hiragino Sans','Hiragino
 @media (min-width:1001px) and (max-width:1279px) { .strip:not(.many) { flex-wrap:wrap; gap:10px 12px; } .strip:not(.many) .st, .strip:not(.many) .st:last-child { flex:0 1 auto; } .strip:not(.many) .st::after { display:none; } }
 /* a step picture is always shown whole, on wide windows too (its button was cut off) */
 .rp:not(.nat) img { object-fit:contain; }
+/* a tall window in a wide box had tiny words: its box is as high as it is wide */
+@media (min-width:1001px) { .rp.tall { aspect-ratio:1 / 1; } }
