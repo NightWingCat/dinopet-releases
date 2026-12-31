@@ -1,0 +1,9 @@
+/* the dino and its four friends on the first page: every place and width is a share of the dino's own box (24 dots wide) */
+.hero{overflow:hidden}
+.pals{position:relative;width:144px;height:144px;margin:8px auto 0;line-height:0}
+.hero .pals img{width:100%;height:auto;margin:0;max-width:none}
+.hero .pals .p-squirrel{position:absolute;bottom:0;left:-154.17%;width:62.50%}
+.hero .pals .p-whale{position:absolute;bottom:0;left:-81.25%;width:68.75%}
+.hero .pals .p-cloud{position:absolute;bottom:0;left:112.50%;width:56.25%}
+.hero .pals .p-bird{position:absolute;bottom:0;left:179.17%;width:60.42%}
+@media(max-width:760px){.pals{width:80px;height:80px}}@media(max-width:380px){.pals{width:72px;height:72px}}
