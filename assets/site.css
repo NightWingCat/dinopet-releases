@@ -370,3 +370,5 @@ html:lang(ja) body, html:lang(ja) button { font-family:'Hiragino Sans','Hiragino
 .strip .st > span:last-child { min-width:0; } .strip .st .nm { overflow-wrap:anywhere; }
 @media (min-width:721px) { .strip.many { grid-template-columns:repeat(auto-fill, minmax(max(136px, 100% / var(--cols, 6) - 8px), 1fr)); } }
 @media (min-width:1001px) and (max-width:1279px) { .strip:not(.many) { flex-wrap:wrap; gap:10px 12px; } .strip:not(.many) .st, .strip:not(.many) .st:last-child { flex:0 1 auto; } .strip:not(.many) .st::after { display:none; } }
+/* a step picture is always shown whole, on wide windows too (its button was cut off) */
+.rp:not(.nat) img { object-fit:contain; }
