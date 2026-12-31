@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "id": "cafe",
+ "sky": [
+  "#3b271d",
+  "#6e4a34"
+ ],
+ "bar": "#2c1c14",
+ "mine": "#6f3214",
+ "yours": "#fbf1e4",
+ "ink": "#2f1f14",
+ "sub": "#6c5e52",
+ "edge": "#8a7d71",
+ "link": "#0b57a8",
+ "dino": [
+  7,
+  4
+ ],
+ "images": [
+  "boxright",
+  "dino",
+  "scene"
+ ],
+ "motion": [
+  {
+   "kind": "rise",
+   "seed": 11,
+   "shapes": [
+    [
+     "a"
+    ],
+    [
+     "aa"
+    ],
+    [
+     "a",
+     "a"
+    ],
+    [
+     ".a",
+     "a."
+    ]
+   ],
+   "ink": {
+    "a": "#fff4e4"
+   },
+   "per": 0,
+   "most": 9,
+   "v": [
+    2.2,
+    4
+   ],
+   "high": 22,
+   "from": 25,
+   "sway": 2,
+   "alpha": 0.7,
+   "span": [
+    51,
+    6
+   ]
+  }
+ ],
+ "box": {
+  "right": "boxright"
+ }
+}

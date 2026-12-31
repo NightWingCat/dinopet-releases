@@ -1,0 +1,61 @@
+{
+ "v": 1,
+ "id": "rain",
+ "sky": [
+  "#27323d",
+  "#4a5c6a"
+ ],
+ "bar": "#1e2730",
+ "mine": "#2b6885",
+ "yours": "#eef3f6",
+ "ink": "#1c262e",
+ "sub": "#5b636a",
+ "edge": "#7a8288",
+ "link": "#0b57a8",
+ "dino": [
+  7,
+  3
+ ],
+ "images": [
+  "boxline",
+  "dino",
+  "scene"
+ ],
+ "motion": [
+  {
+   "kind": "fall",
+   "seed": 11,
+   "shapes": [
+    [
+     "a",
+     "a"
+    ],
+    [
+     "a",
+     "a",
+     "b"
+    ],
+    [
+     "a",
+     "b"
+    ]
+   ],
+   "ink": {
+    "a": "#a9c6d8",
+    "b": "#e2f1f8"
+   },
+   "per": 22,
+   "most": 70,
+   "v": [
+    14,
+    26
+   ],
+   "sway": 0,
+   "wind": 0,
+   "alpha": 0.55
+  }
+ ],
+ "box": {
+  "line": "boxline"
+ }
+}

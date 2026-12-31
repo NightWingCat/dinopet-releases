@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "id": "clouds",
+ "sky": [
+  "#b3c4ef",
+  "#f6dff0"
+ ],
+ "bar": "#2b2f54",
+ "mine": "#444896",
+ "yours": "#ffffff",
+ "ink": "#23264a",
+ "sub": "#656780",
+ "edge": "#86879b",
+ "link": "#0b57a8",
+ "dino": [
+  7,
+  5
+ ],
+ "images": [
+  "boxright",
+  "cloud",
+  "dino",
+  "scene"
+ ],
+ "motion": [
+  {
+   "kind": "drift",
+   "behind": 1,
+   "image": "cloud",
+   "v": 1.6,
+   "at": 0.22
+  },
+  {
+   "kind": "drift",
+   "behind": 1,
+   "image": "cloud",
+   "v": 0.9,
+   "at": 0.52
+  },
+  {
+   "kind": "rise",
+   "seed": 11,
+   "shapes": [
+    [
+     "a"
+    ],
+    [
+     ".a.",
+     "aaa",
+     ".a."
+    ]
+   ],
+   "ink": {
+    "a": "#ffffff"
+   },
+   "per": 8,
+   "most": 22,
+   "v": [
+    1,
+    2.4
+   ],
+   "high": 80,
+   "from": 10,
+   "sway": 3,
+   "alpha": 0.9
+  }
+ ],
+ "box": {
+  "right": "boxright"
+ }
+}

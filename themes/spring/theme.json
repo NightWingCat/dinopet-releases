@@ -1,0 +1,64 @@
+{
+ "v": 1,
+ "id": "spring",
+ "sky": [
+  "#f6c9da",
+  "#fdeef2"
+ ],
+ "bar": "#472138",
+ "mine": "#8c2450",
+ "yours": "#ffffff",
+ "ink": "#2b1c25",
+ "sub": "#6a6066",
+ "edge": "#8a8287",
+ "link": "#0b57a8",
+ "dino": [
+  7,
+  2
+ ],
+ "images": [
+  "boxleft",
+  "boxright",
+  "dino",
+  "scene"
+ ],
+ "motion": [
+  {
+   "kind": "fall",
+   "seed": 11,
+   "shapes": [
+    [
+     "a"
+    ],
+    [
+     "aa"
+    ],
+    [
+     "ab",
+     ".a"
+    ],
+    [
+     "a.",
+     "ba"
+    ]
+   ],
+   "ink": {
+    "a": "#ff9dbb",
+    "b": "#ffd0e0"
+   },
+   "per": 15,
+   "most": 48,
+   "v": [
+    3,
+    6
+   ],
+   "sway": 5,
+   "wind": 2.2,
+   "alpha": 0.95
+  }
+ ],
+ "box": {
+  "left": "boxleft",
+  "right": "boxright"
+ }
+}

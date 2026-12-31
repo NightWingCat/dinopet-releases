@@ -1,0 +1,60 @@
+{
+ "v": 1,
+ "id": "sea",
+ "sky": [
+  "#0d4a63",
+  "#2a93a8"
+ ],
+ "bar": "#0a3446",
+ "mine": "#1b3377",
+ "yours": "#eefafc",
+ "ink": "#12303a",
+ "sub": "#546c74",
+ "edge": "#758a91",
+ "link": "#0b57a8",
+ "dino": [
+  7,
+  3
+ ],
+ "images": [
+  "boxline",
+  "dino",
+  "scene"
+ ],
+ "motion": [
+  {
+   "kind": "rise",
+   "seed": 11,
+   "shapes": [
+    [
+     "a"
+    ],
+    [
+     ".a.",
+     "a.a",
+     ".a."
+    ],
+    [
+     "aa",
+     "aa"
+    ]
+   ],
+   "ink": {
+    "a": "#d8f6fb"
+   },
+   "per": 10,
+   "most": 30,
+   "v": [
+    2,
+    5
+   ],
+   "high": 90,
+   "from": 14,
+   "sway": 2,
+   "alpha": 0.75
+  }
+ ],
+ "box": {
+  "line": "boxline"
+ }
+}

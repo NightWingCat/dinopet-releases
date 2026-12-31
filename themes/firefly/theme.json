@@ -1,0 +1,61 @@
+{
+ "v": 1,
+ "id": "firefly",
+ "sky": [
+  "#0a1d18",
+  "#1f4a38"
+ ],
+ "bar": "#0c211b",
+ "mine": "#28704b",
+ "yours": "#eaf5ea",
+ "ink": "#14261c",
+ "sub": "#546459",
+ "edge": "#748378",
+ "link": "#0b57a8",
+ "dino": [
+  7,
+  2
+ ],
+ "images": [
+  "boxleft",
+  "boxright",
+  "dino",
+  "scene"
+ ],
+ "motion": [
+  {
+   "kind": "wander",
+   "seed": 17,
+   "shapes": [
+    [
+     "a"
+    ],
+    [
+     ".b.",
+     "bab",
+     ".b."
+    ],
+    [
+     "a"
+    ]
+   ],
+   "ink": {
+    "a": "#f4ff9a",
+    "b": "#a8c860"
+   },
+   "per": 16,
+   "most": 40,
+   "v": [
+    0.18,
+    0.4
+   ],
+   "sway": 9,
+   "tall": 0.75,
+   "alpha": 0.95
+  }
+ ],
+ "box": {
+  "left": "boxleft",
+  "right": "boxright"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "v": 1,
+ "id": "sunrise",
+ "sky": [
+  "#2a2350",
+  "#e98a5c"
+ ],
+ "bar": "#241d45",
+ "mine": "#8a2a24",
+ "yours": "#fff6ea",
+ "ink": "#2c2118",
+ "sub": "#6b6057",
+ "edge": "#8a8076",
+ "link": "#0b57a8",
+ "dino": [
+  7,
+  2
+ ],
+ "images": [
+  "boxline",
+  "dino",
+  "scene",
+  "sun"
+ ],
+ "motion": [
+  {
+   "kind": "climb",
+   "behind": 1,
+   "image": "sun",
+   "right": 62,
+   "from": 26,
+   "to": 62,
+   "sec": 90
+  },
+  {
+   "kind": "rise",
+   "seed": 11,
+   "shapes": [
+    [
+     "a"
+    ],
+    [
+     "b"
+    ]
+   ],
+   "ink": {
+    "a": "#ffe2a8",
+    "b": "#ffc27a"
+   },
+   "per": 12,
+   "most": 26,
+   "v": [
+    1.2,
+    2.6
+   ],
+   "high": 60,
+   "from": 6,
+   "sway": 3,
+   "alpha": 0.7
+  }
+ ],
+ "box": {
+  "line": "boxline"
+ }
+}

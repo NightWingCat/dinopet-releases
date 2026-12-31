@@ -1,0 +1,85 @@
+{
+ "v": 1,
+ "id": "stars",
+ "sky": [
+  "#0d0b24",
+  "#32285c"
+ ],
+ "bar": "#141031",
+ "mine": "#6246b8",
+ "yours": "#ece8fb",
+ "ink": "#1e1836",
+ "sub": "#5b5671",
+ "edge": "#7a758e",
+ "link": "#0b57a8",
+ "dino": [
+  7,
+  2
+ ],
+ "images": [
+  "boxleft",
+  "boxright",
+  "dino",
+  "moon",
+  "scene"
+ ],
+ "motion": [
+  {
+   "kind": "twinkle",
+   "seed": 11,
+   "shapes": [
+    [
+     "a"
+    ],
+    [
+     "a"
+    ],
+    [
+     "b"
+    ],
+    [
+     ".a.",
+     "aaa",
+     ".a."
+    ]
+   ],
+   "ink": {
+    "a": "#ffffff",
+    "b": "#ffe9a8"
+   },
+   "per": 46,
+   "most": 120,
+   "v": [
+    0.35,
+    0.9
+   ],
+   "tall": 0.72,
+   "alpha": 0.9,
+   "behind": 1
+  },
+  {
+   "kind": "climb",
+   "behind": 1,
+   "image": "moon",
+   "right": 20,
+   "from": 60,
+   "to": 96,
+   "sec": 60
+  },
+  {
+   "kind": "shoot",
+   "behind": 1,
+   "seed": 31,
+   "every": 24,
+   "sec": 1.6,
+   "long": 9,
+   "ink": {
+    "a": "#ffffff"
+   }
+  }
+ ],
+ "box": {
+  "left": "boxleft",
+  "right": "boxright"
+ }
+}

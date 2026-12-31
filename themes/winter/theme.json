@@ -1,0 +1,55 @@
+{
+ "v": 1,
+ "id": "winter",
+ "sky": [
+  "#10203f",
+  "#2b4f7a"
+ ],
+ "bar": "#10203f",
+ "mine": "#a62f36",
+ "yours": "#f3f7fd",
+ "ink": "#1b2430",
+ "sub": "#5b636d",
+ "edge": "#7c828c",
+ "link": "#0b57a8",
+ "dino": [
+  7,
+  1
+ ],
+ "images": [
+  "band",
+  "dino",
+  "scene"
+ ],
+ "motion": [
+  {
+   "kind": "fall",
+   "seed": 11,
+   "shapes": [
+    [
+     "a"
+    ],
+    [
+     "a"
+    ],
+    [
+     "aa",
+     "aa"
+    ]
+   ],
+   "ink": {
+    "a": "#ffffff"
+   },
+   "per": 26,
+   "most": 90,
+   "v": [
+    5,
+    11
+   ],
+   "sway": 2,
+   "wind": 0,
+   "alpha": 0.85,
+   "pile": 72
+  }
+ ]
+}

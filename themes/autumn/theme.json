@@ -1,0 +1,68 @@
+{
+ "v": 1,
+ "id": "autumn",
+ "sky": [
+  "#4a2c1c",
+  "#b0662c"
+ ],
+ "bar": "#3a2216",
+ "mine": "#6e1f16",
+ "yours": "#fff3e0",
+ "ink": "#2e1d10",
+ "sub": "#6c5d4e",
+ "edge": "#8c7d6d",
+ "link": "#0b57a8",
+ "dino": [
+  7,
+  2
+ ],
+ "images": [
+  "boxleft",
+  "boxright",
+  "dino",
+  "scene"
+ ],
+ "motion": [
+  {
+   "kind": "fall",
+   "seed": 11,
+   "shapes": [
+    [
+     ".a.",
+     "aaa",
+     ".b."
+    ],
+    [
+     "aa",
+     "ab"
+    ],
+    [
+     "c.",
+     "cc",
+     ".b"
+    ],
+    [
+     "cb"
+    ]
+   ],
+   "ink": {
+    "a": "#e0662a",
+    "b": "#7a3a18",
+    "c": "#ffd06a"
+   },
+   "per": 9,
+   "most": 30,
+   "v": [
+    3.5,
+    7
+   ],
+   "sway": 6,
+   "wind": 1.6,
+   "alpha": 1
+  }
+ ],
+ "box": {
+  "left": "boxleft",
+  "right": "boxright"
+ }
+}
